@@ -1,0 +1,6 @@
+require("plugins.dracula")
+require("plugins.flash")
+require("plugins.neotree")
+require("plugins.whichkey")
+require("plugins.treesitter")
+require("plugins.blink")

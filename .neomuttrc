@@ -1,0 +1,13 @@
+# Vim-like navigation
+bind index D delete-message
+bind index j next-entry
+bind index k previous-entry
+
+# account credentials
+set imap_user = "johnn.wannamaker@gmail.com"
+set imap_pass = "N3PTRb@byb0t"
+
+# enable sidebar
+set sidebar_visible
+set sidebar_format = "%B%<F? [%F]>%* %<N?%N/>%S"
+set mail_check_stats
