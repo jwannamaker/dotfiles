@@ -10,8 +10,8 @@ set $down j
 set $up k
 set $right l
 set $term kitty
-set $menu sh -c 'killall -q tofi; tofi-drun | xargs swaymsg exec --'
-set $menu_run sh -c 'killall -q tofi; tofi-run | xargs swaymsg exec --'
+set $menu sh -c 'killall -q fuzzel; fuzzel --dmenu | xargs -I {} swaymsg exec -- {}'
+set $menu_run sh -c 'killall -q fuzzel; fuzzel --dmenu | xargs -I {} swaymsg exec -- kitty -e {}'
 set $browser firefox
 
 include /etc/sway/config.d/*
