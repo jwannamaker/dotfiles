@@ -1,0 +1,27 @@
+[global]
+    origin = top-left
+    offset = 12x12
+    width = 350
+    height = 200
+    gap_size = 4
+    frame_width = 2
+    corner_radius = 8
+    font = JetBrains Mono 12
+
+[urgency_low]
+    background = "#1F1F28"
+    foreground = "#DCD7BA"
+    frame_color = "#54546D"
+    timeout = 4000
+
+[urgency_normal]
+    background = "#2A2A37"
+    foreground = "#DCD7BA"
+    frame_color = "#7E9CD8"
+    timeout = 6000
+
+[urgency_critical]
+    background = "#43242B"
+    foreground = "#DCD7BA"
+    frame_color = "#E82424"
+    timeout = 0
