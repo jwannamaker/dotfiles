@@ -15,7 +15,7 @@
         "custom/power"
     ],
     "custom/power": {
-        "format": "⏻",
+        "format": " ⏻ ",
         "menu": "on-click",
         "menu-file": "~/.config/waybar/menus/power.xml",
         "menu-actions": {
@@ -31,11 +31,11 @@
         "tooltip": false
     },
     "sway/window": {
-        "format": "{app_id}",
+        "format": " {app_id} ",
         "max-length": 25
     },
     "network": {
-        "format-wifi": "{essid}",
+        "format-wifi": " {essid} ",
         "format-disconnected": "disconnected",
         // Change this to your preferred terminal if not using kitty
         "on-click": "kitty --class nmtui -e nmtui",
