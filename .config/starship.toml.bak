@@ -1,0 +1,41 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[╭─](bold green) $username\
+$directory\
+$fill\
+$git_branch\
+$line_break\
+[╰─](bold green)$character
+"""
+
+command_timeout = 2000
+
+[username]
+show_always = true
+style_user = "purple"
+style_root = "purple" 
+format = "[ $user]($style)"
+
+[directory]
+style = "blue"
+format = " [ $path]($style)"
+
+[fill]
+symbol = " "
+
+[git_branch]
+style = "dimmed"
+format = "[](bold red) [$branch ]($style)"
+
+[line_break]
+disabled = false
+
+[character]
+disabled = false
+success_symbol = "[❯](bold white)"
+error_symbol = "[❯](bold white)"
+
+[python]
+style = "bold yellow"
+format = "[󰌠 ${venv}]($style)"

@@ -1,0 +1,201 @@
+/* ── Kanagawa Base Palette ────────────────────────────────── */
+@define-color sumi-ink-0 #16161D;
+@define-color sumi-ink-1 #181820;
+@define-color sumi-ink-2 #1a1a22;
+@define-color sumi-ink-3 #1F1F28;
+@define-color sumi-ink-4 #2A2A37;
+@define-color sumi-ink-5 #363646;
+@define-color sumi-ink-6 #54546D;
+@define-color wave-blue-1 #223249;
+@define-color wave-blue-2 #2D4F67;
+@define-color winter-green #2B3328;
+@define-color winter-yellow #49443C;
+@define-color winter-red #43242B;
+@define-color winter-blue #252535;
+@define-color autumn-green #76946A;
+@define-color autumn-red #C34043;
+@define-color autumn-yellow #DCA561;
+@define-color samurai-red #E82424;
+@define-color ronin-yellow #FF9E3B;
+@define-color wave-aqua-1 #6A9589;
+@define-color dragon-blue #658594;
+@define-color old-white #C8C093;
+@define-color fuji-white #DCD7BA;
+@define-color fuji-gray #727169;
+@define-color oni-violet #957FB8;
+@define-color oni-violet-2 #b8b4d0;
+@define-color crystal-blue #7E9CD8;
+@define-color spring-violet-1 #938AA9;
+@define-color spring-violet-2 #9CABCA;
+@define-color spring-blue #7FB4CA;
+@define-color light-blue #A3D4D5;
+@define-color wave-aqua-2 #7AA89F;
+@define-color spring-green #98BB6C;
+@define-color boat-yellow-1 #938056;
+@define-color boat-yellow-2 #C0A36E;
+@define-color carp-yellow #E6C384;
+@define-color sakura-pink #D27E99;
+@define-color wave-red #E46876;
+@define-color peach-red #FF5D62;
+@define-color surimi-orange #FFA066;
+@define-color katana-gray #717C7C;
+
+/* ── Kanagawa Dragon Variant ──────────────────────────────── */
+@define-color dragon-black-0 #0d0c0c;
+@define-color dragon-black-1 #12120f;
+@define-color dragon-black-2 #1D1C19;
+@define-color dragon-black-3 #181616;
+@define-color dragon-black-4 #282727;
+@define-color dragon-black-5 #393836;
+@define-color dragon-black-6 #625e5a;
+@define-color dragon-white #c5c9c5;
+@define-color dragon-green #87a987;
+@define-color dragon-green-2 #8a9a7b;
+@define-color dragon-pink #a292a3;
+@define-color dragon-orange #b6927b;
+@define-color dragon-orange-2 #b98d7b;
+@define-color dragon-gray #a6a69c;
+@define-color dragon-gray-2 #9e9b93;
+@define-color dragon-gray-3 #7a8382;
+@define-color dragon-blue-2 #8ba4b0;
+@define-color dragon-violet #8992a7;
+@define-color dragon-red #c4746e;
+@define-color dragon-aqua #8ea4a2;
+@define-color dragon-ash #737c73;
+@define-color dragon-teal #949fb5;
+@define-color dragon-yellow #c4b28a;
+
+/* ── Kanagawa Lotus Variant ───────────────────────────────── */
+@define-color lotus-ink-1 #545464;
+@define-color lotus-ink-2 #43436c;
+@define-color lotus-gray #dcd7ba;
+@define-color lotus-gray-2 #716e61;
+@define-color lotus-gray-3 #8a8980;
+@define-color lotus-white-0 #d5cea3;
+@define-color lotus-white-1 #dcd5ac;
+@define-color lotus-white-2 #e5ddb0;
+@define-color lotus-white-3 #f2ecbc;
+@define-color lotus-white-4 #e7dba0;
+@define-color lotus-white-5 #e4d794;
+@define-color lotus-violet-1 #a09cac;
+@define-color lotus-violet-2 #766b90;
+@define-color lotus-violet-3 #c9cbd1;
+@define-color lotus-violet-4 #624c83;
+@define-color lotus-blue-1 #c7d7e0;
+@define-color lotus-blue-2 #b5cbd2;
+@define-color lotus-blue-3 #9fb5c9;
+@define-color lotus-blue-4 #4d699b;
+@define-color lotus-blue-5 #5d57a3;
+@define-color lotus-green #6f894e;
+@define-color lotus-green-2 #6e915f;
+@define-color lotus-green-3 #b7d0ae;
+@define-color lotus-pink #b35b79;
+@define-color lotus-orange #cc6d00;
+@define-color lotus-orange-2 #e98a00;
+@define-color lotus-yellow #77713f;
+@define-color lotus-yellow-2 #836f4a;
+@define-color lotus-yellow-3 #de9800;
+@define-color lotus-yellow-4 #f9d791;
+@define-color lotus-red #c84053;
+@define-color lotus-red-2 #d7474b;
+@define-color lotus-red-3 #e82424;
+@define-color lotus-red-4 #d9a594;
+@define-color lotus-aqua #597b75;
+@define-color lotus-aqua-2 #5e857a;
+@define-color lotus-teal-1 #4e8ca2;
+@define-color lotus-teal-2 #6693bf;
+@define-color lotus-teal-3 #5a7785;
+@define-color lotus-cyan #d7e3d8;
+
+
+* {
+    font-family: "JetBrains Mono", "FontAwesome", monospace;
+    font-size: 14px;
+    min-height: 0;
+    margin: 0; 
+    padding: 0;
+}
+
+window#waybar {
+    background: alpha(@sumi-ink-2, 0.94);
+    color: @old-white;
+    border-radius: 10px;
+}
+
+window#waybar > box {
+    padding: 4px;
+}
+
+#custom-power,
+#battery,
+#network,
+#custom-clock {
+    border: 1px solid;
+    background: alpha(@sumi-ink-5, 0.45);
+    border-radius: 6px;
+    padding: 4px 8px;
+    margin: 0px 2px;
+    transition: background 0.9s ease;
+}
+
+
+window#waybar > box .modules-left > widget:first-child *,
+window#waybar > box .modules-left > widget:first-child {
+    margin-left: 0;
+}
+
+window#waybar > box .modules-right > widget:last-child *,
+window#waybar > box .modules-right > widget:last-child {
+    margin-right: 0;
+}
+
+/* ── Power ────────────────────────────────────────────────── */
+#custom-power {
+    color: @autumn-red;
+    border-color: alpha(@autumn-red, 0.5); 
+    font-size: 15px;
+    padding: 2px 8px;
+}
+
+#custom-power:hover {
+    background: alpha(@autumn-red, 0.3);
+    border-color: @autumn-red;
+}
+
+/* ── Battery ──────────────────────────────────────────────── */
+#battery {
+    color: @wave-aqua-2;
+    border-color: alpha(@wave-aqua-2, 0.5);
+}
+
+#battery:hover {
+    background: alpha(@wave-aqua-2, 0.3);
+    border-color: @wave-aqua-2;
+}
+
+/* ── Window ──────────────────────────────────────────────── */
+#window {
+    color: @old-white;
+}
+
+/* ── Network ──────────────────────────────────────────────── */
+#network {
+    color: @crystal-blue;
+}
+
+#network:hover {
+    background: alpha(@crystal-blue, 0.25);
+}
+
+#network.disconnected {
+    color: @fuji-gray;
+}
+
+/* ── Clock ────────────────────────────────────────────────── */
+#custom-clock {
+    color: @oni-violet;
+}
+
+#custom-clock:hover {
+    background: alpha(@oni-violet-2, 0.15);
+}

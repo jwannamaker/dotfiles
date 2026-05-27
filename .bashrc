@@ -100,7 +100,7 @@ alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo
 alias python='python3'
 alias vim='nvim'
 alias bat='batcat'
-alias update-dotfiles="/usr/bin/git --git-dir=$HOME/dotfiles/.git --work-tree=$HOME"
+alias dots="/usr/bin/git --git-dir=$HOME/dotfiles/.git --work-tree=$HOME"
 
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
