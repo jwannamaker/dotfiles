@@ -1,3 +1,4 @@
+# Settings
 width = 400
 height = 250
 border-width = 2
@@ -12,18 +13,27 @@ corner-radius = 8
 anchor = center
 exclusive-zone = 0
 
+# Colors
 background-color = #1F1F28
 text-color = #DCD7BA
 prompt-color = #7E9CD8
+text-cursor-color = #C8C093 
 selection-color = #957FB8
 selection-background = #2A2A37
 border-color = #363646
 
 # Font
 font = JetBrains Mono
+font-features = "smcp, c2sc"
 font-size = 12
 
 # Prompt
-prompt-text = "  "
+prompt-text = "> "
 result-spacing = 8
 num-results = 8
+text-cursor-style = underscore
+matching-algorithm = fuzzy
+
+# Selection
+selection-background-padding = 2px
+selection-background-corner-radius = 4
