@@ -10,8 +10,8 @@ set $down j
 set $up k
 set $right l
 set $term kitty
-set $menu sh -c 'killall -q fuzzel; fuzzel --dmenu | xargs -I {} swaymsg exec -- {}'
-set $menu_run sh -c 'killall -q fuzzel; fuzzel --dmenu | xargs -I {} swaymsg exec -- kitty -e {}'
+set $menu fuzzel
+set $menu_run fuzzel --dmenu | xargs -I {} swaymsg exec -- kitty -e {} 
 set $browser firefox
 
 include /etc/sway/config.d/*
@@ -65,8 +65,8 @@ input type:keyboard {
 # Key bindings:
     bindsym $mod+Return exec $term
     bindsym $mod+Ctrl+w kill
-    bindsym $mod+Space exec $menu
-    bindsym Ctrl+Return exec $menu_run
+    bindsym $mod+Space exec killall -q fuzzel; exec $menu 
+    bindsym Ctrl+Return exec killall -q fuzzel; exec $menu_run
 
 
     # Drag floating windows by holding down $mod and left mouse button.
