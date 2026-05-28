@@ -1,84 +1,116 @@
-@define-color borders_breeze #4f473f;
-@define-color content_view_bg_breeze #1f1f28;
-@define-color error_color_backdrop_breeze #d94553;
-@define-color error_color_breeze #d94553;
-@define-color error_color_insensitive_backdrop_breeze #73303b;
-@define-color error_color_insensitive_breeze #73303b;
-@define-color insensitive_base_color_breeze #1f1f28;
-@define-color insensitive_base_fg_color_breeze #766751;
-@define-color insensitive_bg_color_breeze #1f1f28;
-@define-color insensitive_borders_breeze #353132;
-@define-color insensitive_fg_color_breeze #766751;
-@define-color insensitive_selected_bg_color_breeze #1f1f28;
-@define-color insensitive_selected_fg_color_breeze #766751;
-@define-color insensitive_unfocused_bg_color_breeze #1f1f28;
-@define-color insensitive_unfocused_fg_color_breeze #766751;
-@define-color insensitive_unfocused_selected_bg_color_breeze #1f1f28;
-@define-color insensitive_unfocused_selected_fg_color_breeze #766751;
-@define-color link_color_breeze #89dbb4;
-@define-color link_visited_color_breeze #957fb7;
-@define-color success_color_backdrop_breeze #28ae60;
-@define-color success_color_breeze #28ae60;
-@define-color success_color_insensitive_backdrop_breeze #235f41;
-@define-color success_color_insensitive_breeze #235f41;
-@define-color theme_base_color_breeze #1f1f28;
-@define-color theme_bg_color_breeze #1f1f28;
-@define-color theme_button_background_backdrop_breeze #313140;
-@define-color theme_button_background_backdrop_insensitive_breeze #313140;
-@define-color theme_button_background_insensitive_breeze #313140;
-@define-color theme_button_background_normal_breeze #313140;
-@define-color theme_button_decoration_focus_backdrop_breeze #52836c;
-@define-color theme_button_decoration_focus_backdrop_insensitive_breeze #405654;
-@define-color theme_button_decoration_focus_breeze #52836c;
-@define-color theme_button_decoration_focus_insensitive_breeze #405654;
-@define-color theme_button_decoration_hover_backdrop_breeze #52836c;
-@define-color theme_button_decoration_hover_backdrop_insensitive_breeze #405654;
-@define-color theme_button_decoration_hover_breeze #52836c;
-@define-color theme_button_decoration_hover_insensitive_breeze #405654;
-@define-color theme_button_foreground_active_backdrop_breeze #e0bf82;
-@define-color theme_button_foreground_active_backdrop_insensitive_breeze #766751;
-@define-color theme_button_foreground_active_breeze #ffffff;
-@define-color theme_button_foreground_active_insensitive_breeze #766751;
-@define-color theme_button_foreground_backdrop_breeze #e0bf82;
-@define-color theme_button_foreground_backdrop_insensitive_breeze #80715e;
-@define-color theme_button_foreground_insensitive_breeze #80715e;
-@define-color theme_button_foreground_normal_breeze #e0bf82;
-@define-color theme_fg_color_breeze #e0bf82;
-@define-color theme_header_background_backdrop_breeze #1f1f28;
-@define-color theme_header_background_breeze #426557;
-@define-color theme_header_background_light_breeze #1f1f28;
-@define-color theme_header_foreground_backdrop_breeze #a5a5a8;
-@define-color theme_header_foreground_breeze #ffffff;
-@define-color theme_header_foreground_insensitive_backdrop_breeze #a5a5a8;
-@define-color theme_header_foreground_insensitive_breeze #a5a5a8;
-@define-color theme_hovering_selected_bg_color_breeze #52836c;
-@define-color theme_selected_bg_color_breeze #426557;
-@define-color theme_selected_fg_color_breeze #ffffff;
-@define-color theme_text_color_breeze #e0bf82;
-@define-color theme_titlebar_background_backdrop_breeze #1f1f28;
-@define-color theme_titlebar_background_breeze #426557;
-@define-color theme_titlebar_background_light_breeze #1f1f28;
-@define-color theme_titlebar_foreground_backdrop_breeze #a5a5a8;
-@define-color theme_titlebar_foreground_breeze #ffffff;
-@define-color theme_titlebar_foreground_insensitive_backdrop_breeze #a5a5a8;
-@define-color theme_titlebar_foreground_insensitive_breeze #a5a5a8;
-@define-color theme_unfocused_base_color_breeze #1f1f28;
-@define-color theme_unfocused_bg_color_breeze #1f1f28;
-@define-color theme_unfocused_fg_color_breeze #e0bf82;
-@define-color theme_unfocused_selected_bg_color_alt_breeze #23322e;
-@define-color theme_unfocused_selected_bg_color_breeze #23322e;
-@define-color theme_unfocused_selected_fg_color_breeze #e0bf82;
-@define-color theme_unfocused_text_color_breeze #e0bf82;
-@define-color theme_unfocused_view_bg_color_breeze #1f1f28;
-@define-color theme_unfocused_view_text_color_breeze #766751;
-@define-color theme_view_active_decoration_color_breeze #52836c;
-@define-color theme_view_hover_decoration_color_breeze #52836c;
-@define-color tooltip_background_breeze #0b0d14;
-@define-color tooltip_border_breeze #40413d;
-@define-color tooltip_text_breeze #dfdbb8;
-@define-color unfocused_borders_breeze #4f473f;
-@define-color unfocused_insensitive_borders_breeze #353132;
-@define-color warning_color_backdrop_breeze #f57507;
-@define-color warning_color_breeze #f57507;
-@define-color warning_color_insensitive_backdrop_breeze #7f4619;
-@define-color warning_color_insensitive_breeze #7f4619;
+/* ============================================================
+   Kanagawa GTK3 — colors.css
+   Breeze variable names preserved; values remapped to palette.
+   ============================================================ */
+
+/* --- Backgrounds --- */
+@define-color content_view_bg_breeze          #1F1F28; /* --sumi-ink-3  */
+@define-color theme_base_color_breeze         #1F1F28; /* --sumi-ink-3  */
+@define-color theme_bg_color_breeze           #1F1F28; /* --sumi-ink-3  */
+@define-color theme_unfocused_base_color_breeze   #1a1a22; /* --sumi-ink-2  */
+@define-color theme_unfocused_bg_color_breeze     #1a1a22; /* --sumi-ink-2  */
+@define-color theme_unfocused_view_bg_color_breeze #1a1a22; /* --sumi-ink-2  */
+
+/* --- Foregrounds / Text --- */
+@define-color theme_fg_color_breeze           #C8C093; /* --old-white   */
+@define-color theme_text_color_breeze         #C8C093; /* --old-white   */
+@define-color theme_unfocused_fg_color_breeze     #C8C093; /* --old-white   */
+@define-color theme_unfocused_text_color_breeze   #C8C093; /* --old-white   */
+@define-color theme_unfocused_view_text_color_breeze #727169; /* --fuji-gray  */
+
+/* --- Borders --- */
+@define-color borders_breeze                  #363646; /* --sumi-ink-5  */
+@define-color unfocused_borders_breeze        #2A2A37; /* --sumi-ink-4  */
+@define-color insensitive_borders_breeze      #2A2A37; /* --sumi-ink-4  */
+@define-color unfocused_insensitive_borders_breeze #1F1F28; /* --sumi-ink-3  */
+
+/* --- Buttons --- */
+@define-color theme_button_background_normal_breeze           #2A2A37; /* --sumi-ink-4  */
+@define-color theme_button_background_backdrop_breeze         #2A2A37; /* --sumi-ink-4  */
+@define-color theme_button_background_insensitive_breeze      #1F1F28; /* --sumi-ink-3  */
+@define-color theme_button_background_backdrop_insensitive_breeze #1F1F28; /* --sumi-ink-3  */
+
+@define-color theme_button_foreground_normal_breeze           #C8C093; /* --old-white   */
+@define-color theme_button_foreground_backdrop_breeze         #727169; /* --fuji-gray   */
+@define-color theme_button_foreground_active_breeze           #DCD7BA; /* --fuji-white  */
+@define-color theme_button_foreground_active_backdrop_breeze  #C8C093; /* --old-white   */
+@define-color theme_button_foreground_insensitive_breeze      #54546D; /* --sumi-ink-6  */
+@define-color theme_button_foreground_backdrop_insensitive_breeze #54546D; /* --sumi-ink-6  */
+@define-color theme_button_foreground_active_insensitive_breeze   #54546D; /* --sumi-ink-6  */
+@define-color theme_button_foreground_active_backdrop_insensitive_breeze #54546D; /* --sumi-ink-6 */
+
+@define-color theme_button_decoration_focus_breeze                        #6A9589; /* --wave-aqua-1 */
+@define-color theme_button_decoration_focus_backdrop_breeze               #6A9589; /* --wave-aqua-1 */
+@define-color theme_button_decoration_focus_insensitive_breeze            #223249; /* --wave-blue-1 */
+@define-color theme_button_decoration_focus_backdrop_insensitive_breeze   #223249; /* --wave-blue-1 */
+
+@define-color theme_button_decoration_hover_breeze                        #7AA89F; /* --wave-aqua-2 */
+@define-color theme_button_decoration_hover_backdrop_breeze               #7AA89F; /* --wave-aqua-2 */
+@define-color theme_button_decoration_hover_insensitive_breeze            #223249; /* --wave-blue-1 */
+@define-color theme_button_decoration_hover_backdrop_insensitive_breeze   #223249; /* --wave-blue-1 */
+
+/* --- Selection --- */
+@define-color theme_selected_bg_color_breeze              #2D4F67; /* --wave-blue-2  */
+@define-color theme_selected_fg_color_breeze              #DCD7BA; /* --fuji-white   */
+@define-color theme_hovering_selected_bg_color_breeze     #6A9589; /* --wave-aqua-1  */
+@define-color theme_unfocused_selected_bg_color_breeze    #223249; /* --wave-blue-1  */
+@define-color theme_unfocused_selected_bg_color_alt_breeze #2B3328; /* --winter-green */
+@define-color theme_unfocused_selected_fg_color_breeze    #C8C093; /* --old-white    */
+
+/* --- Insensitive (disabled) states --- */
+@define-color insensitive_base_color_breeze               #1F1F28; /* --sumi-ink-3  */
+@define-color insensitive_base_fg_color_breeze            #54546D; /* --sumi-ink-6  */
+@define-color insensitive_bg_color_breeze                 #1F1F28; /* --sumi-ink-3  */
+@define-color insensitive_fg_color_breeze                 #54546D; /* --sumi-ink-6  */
+@define-color insensitive_selected_bg_color_breeze        #1F1F28; /* --sumi-ink-3  */
+@define-color insensitive_selected_fg_color_breeze        #54546D; /* --sumi-ink-6  */
+@define-color insensitive_unfocused_bg_color_breeze       #1a1a22; /* --sumi-ink-2  */
+@define-color insensitive_unfocused_fg_color_breeze       #54546D; /* --sumi-ink-6  */
+@define-color insensitive_unfocused_selected_bg_color_breeze #1a1a22; /* --sumi-ink-2  */
+@define-color insensitive_unfocused_selected_fg_color_breeze #54546D; /* --sumi-ink-6  */
+
+/* --- Header / Titlebar --- */
+@define-color theme_header_background_breeze              #2D4F67; /* --wave-blue-2  */
+@define-color theme_header_background_light_breeze        #1F1F28; /* --sumi-ink-3   */
+@define-color theme_header_background_backdrop_breeze     #1F1F28; /* --sumi-ink-3   */
+@define-color theme_header_foreground_breeze              #DCD7BA; /* --fuji-white   */
+@define-color theme_header_foreground_backdrop_breeze     #727169; /* --fuji-gray    */
+@define-color theme_header_foreground_insensitive_breeze  #54546D; /* --sumi-ink-6   */
+@define-color theme_header_foreground_insensitive_backdrop_breeze #54546D; /* --sumi-ink-6 */
+
+@define-color theme_titlebar_background_breeze            #2D4F67; /* --wave-blue-2  */
+@define-color theme_titlebar_background_light_breeze      #1F1F28; /* --sumi-ink-3   */
+@define-color theme_titlebar_background_backdrop_breeze   #1F1F28; /* --sumi-ink-3   */
+@define-color theme_titlebar_foreground_breeze            #DCD7BA; /* --fuji-white   */
+@define-color theme_titlebar_foreground_backdrop_breeze   #727169; /* --fuji-gray    */
+@define-color theme_titlebar_foreground_insensitive_breeze  #54546D; /* --sumi-ink-6   */
+@define-color theme_titlebar_foreground_insensitive_backdrop_breeze #54546D; /* --sumi-ink-6 */
+
+/* --- View decorations --- */
+@define-color theme_view_active_decoration_color_breeze   #6A9589; /* --wave-aqua-1  */
+@define-color theme_view_hover_decoration_color_breeze    #7AA89F; /* --wave-aqua-2  */
+
+/* --- Tooltip --- */
+@define-color tooltip_background_breeze   #16161D; /* --sumi-ink-0  */
+@define-color tooltip_border_breeze       #363646; /* --sumi-ink-5  */
+@define-color tooltip_text_breeze         #DCD7BA; /* --fuji-white  */
+
+/* --- Links --- */
+@define-color link_color_breeze           #7FB4CA; /* --spring-blue  */
+@define-color link_visited_color_breeze   #957FB8; /* --oni-violet   */
+
+/* --- Semantic states --- */
+@define-color success_color_breeze                        #98BB6C; /* --spring-green      */
+@define-color success_color_backdrop_breeze               #76946A; /* --autumn-green      */
+@define-color success_color_insensitive_breeze            #2B3328; /* --winter-green      */
+@define-color success_color_insensitive_backdrop_breeze   #2B3328; /* --winter-green      */
+
+@define-color warning_color_breeze                        #FF9E3B; /* --ronin-yellow      */
+@define-color warning_color_backdrop_breeze               #DCA561; /* --autumn-yellow     */
+@define-color warning_color_insensitive_breeze            #49443C; /* --winter-yellow     */
+@define-color warning_color_insensitive_backdrop_breeze   #49443C; /* --winter-yellow     */
+
+@define-color error_color_breeze                          #E82424; /* --samurai-red       */
+@define-color error_color_backdrop_breeze                 #C34043; /* --autumn-red        */
+@define-color error_color_insensitive_breeze              #43242B; /* --winter-red        */
+@define-color error_color_insensitive_backdrop_breeze     #43242B; /* --winter-red        */
