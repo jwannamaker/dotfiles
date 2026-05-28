@@ -126,9 +126,11 @@ window#waybar > box {
     padding: 4px;
 }
 
+#pulseaudio,
 #custom-power,
 #battery,
 #network,
+#backlight,
 #custom-clock {
     border: 1px solid;
     background: alpha(@sumi-ink-5, 0.45);
@@ -138,7 +140,6 @@ window#waybar > box {
     transition: background 0.9s ease;
 }
 
-
 window#waybar > box .modules-left > widget:first-child *,
 window#waybar > box .modules-left > widget:first-child {
     margin-left: 0;
@@ -147,6 +148,15 @@ window#waybar > box .modules-left > widget:first-child {
 window#waybar > box .modules-right > widget:last-child *,
 window#waybar > box .modules-right > widget:last-child {
     margin-right: 0;
+}
+
+#pulseaudio {
+    color: @lotus-pink;
+    border-color: @lotus-pink; 
+}
+
+#pulseaudio:hover {
+    background: alpha(@lotus-pink, 0.3);
 }
 
 /* ── Power ────────────────────────────────────────────────── */
@@ -164,13 +174,13 @@ window#waybar > box .modules-right > widget:last-child {
 
 /* ── Battery ──────────────────────────────────────────────── */
 #battery {
-    color: @wave-aqua-2;
-    border-color: alpha(@wave-aqua-2, 0.5);
+    color: @lotus-green;
+    border-color: alpha(@lotus-green, 0.5);
 }
 
 #battery:hover {
-    background: alpha(@wave-aqua-2, 0.3);
-    border-color: @wave-aqua-2;
+    background: alpha(@lotus-green, 0.3);
+    border-color: @lotus-green;
 }
 
 /* ── Window ──────────────────────────────────────────────── */
@@ -197,5 +207,14 @@ window#waybar > box .modules-right > widget:last-child {
 }
 
 #custom-clock:hover {
-    background: alpha(@oni-violet-2, 0.15);
+    background: alpha(@oni-violet, 0.3);
+}
+
+#backlight {
+    color: @autumn-yellow;
+    border-color: @autumn-yellow;
+}
+
+#backlight:hover {
+    background: alpha(@autumn-yellow, 0.2);
 }

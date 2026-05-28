@@ -9,6 +9,7 @@ set $menu fuzzel
 set $menu_run wmenu_path | fuzzel --dmenu | xargs -I {} swaymsg exec -- kitty -e {} 
 set $browser firefox
 
+include colorscheme
 include /etc/sway/config.d/*
 include /etc/sway/config-vars.d/*
 include /home/johnny/.config/sway/kanagawa.sway
@@ -157,13 +158,16 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 # Volume
-    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle && notify-send -u low -t 1500 "mute toggled"
-    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -1% && notify-send -u low -t 600 "volume" "$(pactl get-sink-volume @DEFAULT_SINK@ | awk '{print $5}')"
-    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +1% && notify-send -u low -t 600 "volume" "$(pactl get-sink-volume @DEFAULT_SINK@ | awk '{print $5}')"
+    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle 
+        # && notify-send -u low -t 1500 "mute toggled"
+    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -1% 
+        # && notify-send -u low -t 600 "volume" "$(pactl get-sink-volume @DEFAULT_SINK@ | awk '{print $5}')"
+    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +1%
+        # && notify-send -u low -t 600 "volume" "$(pactl get-sink-volume @DEFAULT_SINK@ | awk '{print $5}')"
 
 # Brightness
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 1%- && notify-send -u low -t 600 "brightness" "$(brightnessctl get)raw / $(brightnessctl max)max"
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 1%+ && notify-send -u low -t 600 "brightness" "$(brightnessctl get)raw / $(brightnessctl max)max"
+    # bindsym --locked XF86MonBrightnessDown exec brightnessctl set 1%- && notify-send -u low -t 600 "brightness" "$(brightnessctl get)raw / $(brightnessctl max)max"
+    # bindsym --locked XF86MonBrightnessUp exec brightnessctl set 1%+ && notify-send -u low -t 600 "brightness" "$(brightnessctl get)raw / $(brightnessctl max)max"
 
 bar {
     swaybar_command waybar

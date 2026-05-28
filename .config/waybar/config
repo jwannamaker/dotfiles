@@ -1,4 +1,5 @@
 {
+    "reload_style_on_change": true,
     "layer": "top",
     "position": "top",
     // "spacing": 4,
@@ -7,7 +8,9 @@
     "margin-left": 4,
     "margin-right": 4,
     "modules-center": [
-        "custom/clock"
+        "pulseaudio",
+        "custom/clock",
+        "backlight"
     ],
     "modules-right": [
         "network",
@@ -19,8 +22,8 @@
         "menu": "on-click",
         "menu-file": "~/.config/waybar/menus/power.xml",
         "menu-actions": {
-            "shutdown": "shutdown",
-            "reboot": "reboot",
+            "shutdown": "systemctl poweroff",
+            "reboot": "systemctl reboot",
             "suspend": "systemctl suspend",
             "hibernate": "systemctl hibernate"
         },
@@ -30,20 +33,27 @@
         "format": " {capacity}% ",
         "tooltip": false
     },
-    "sway/window": {
-        "format": " {app_id} ",
-        "max-length": 25
-    },
     "network": {
         "format-wifi": " {essid} ",
-        "format-disconnected": "disconnected",
+        "format-disconnected": " disconnected ",
         // Change this to your preferred terminal if not using kitty
         "on-click": "kitty --class nmtui -e nmtui",
+        "tooltip": false
+    },
+    "backlight": {
+        "reverse-scrolling": true,
+        "interval": 1,
+        "format": " {percent}% ",
         "tooltip": false
     },
     "custom/clock": {
         "exec": "~/.config/waybar/scripts/clock.sh",
         "interval": 1,
+        "tooltip": false
+    },
+    "pulseaudio": {
+        "reverse-scrolling": true,
+        "format": " {volume}% ",
         "tooltip": false
     }
 }
