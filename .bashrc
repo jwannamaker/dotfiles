@@ -101,6 +101,7 @@ alias python='python3'
 alias vim='nvim'
 alias bat='batcat'
 alias dots="/usr/bin/git --git-dir=$HOME/dotfiles/.git --work-tree=$HOME"
+alias brightness='echo "$(( ($(cat /sys/class/backlight/amdgpu_bl1/actual_brightness) * 100) / $(cat /sys/class/backlight/amdgpu_bl1/max_brightness) ))%"'
 
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
