@@ -129,10 +129,11 @@ window#waybar > box {
 #pulseaudio,
 #custom-power,
 #battery,
+#bluetooth,
 #network,
 #backlight,
 #custom-clock {
-    border: 1px solid;
+    border: 1.5px solid;
     background: alpha(@sumi-ink-5, 0.45);
     border-radius: 6px;
     padding: 4px 8px;
@@ -159,28 +160,47 @@ window#waybar > box .modules-right > widget:last-child {
     background: alpha(@lotus-pink, 0.3);
 }
 
+#bluetooth {
+    color: @crystal-blue;
+    border-color: @crystal-blue;
+}
+
+#bluetooth:hover {
+    background: alpha(@crystal-blue, 0.3);
+}
+
+
+#bluetooth.disabled {
+    color: @fuji-gray; 
+    border-color: @fuji-gray;
+}
+
+#bluetooth.disabled:hover {
+    background-color: alpha(@fuji-gray, 0.3); 
+}
+
 /* ── Power ────────────────────────────────────────────────── */
 #custom-power {
     color: @autumn-red;
-    border-color: alpha(@autumn-red, 0.5); 
+    border-color: @autumn-red; 
     font-size: 15px;
     padding: 2px 8px;
 }
 
 #custom-power:hover {
     background: alpha(@autumn-red, 0.3);
-    border-color: @autumn-red;
 }
+
+
 
 /* ── Battery ──────────────────────────────────────────────── */
 #battery {
     color: @lotus-green;
-    border-color: alpha(@lotus-green, 0.5);
+    border-color: @lotus-green;
 }
 
 #battery:hover {
     background: alpha(@lotus-green, 0.3);
-    border-color: @lotus-green;
 }
 
 /* ── Window ──────────────────────────────────────────────── */
@@ -190,15 +210,20 @@ window#waybar > box .modules-right > widget:last-child {
 
 /* ── Network ──────────────────────────────────────────────── */
 #network {
-    color: @crystal-blue;
+    color: @lotus-teal-2;
 }
 
 #network:hover {
-    background: alpha(@crystal-blue, 0.25);
+    background: alpha(@lotus-teal-2, 0.25);
 }
 
 #network.disconnected {
     color: @fuji-gray;
+}
+
+
+#network.disconnected:hover {
+    background: alpha(@fuji-gray, 0.3);
 }
 
 /* ── Clock ────────────────────────────────────────────────── */

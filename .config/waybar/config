@@ -8,12 +8,13 @@
     "margin-left": 4,
     "margin-right": 4,
     "modules-center": [
-        "pulseaudio",
-        "custom/clock",
-        "backlight"
+        "custom/clock"
     ],
     "modules-right": [
         "network",
+        "bluetooth",
+        "pulseaudio",
+        "backlight",
         "battery",
         "custom/power"
     ],
@@ -30,11 +31,13 @@
         "tooltip": false
     },
     "battery": {
-        "format": " {capacity}% ",
+        "format-icons": [ "󰂃", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹" ],
+        "format": " {icon} {capacity}% ",
         "tooltip": false
     },
     "network": {
-        "format-wifi": " {essid} ",
+        "format-icons": [ "󰤯 ", "󰤟 ", "󰤢 ", "󰤥 ", "󰤨 " ],
+        "format-wifi": " {icon} {essid} ",
         "format-disconnected": " disconnected ",
         // Change this to your preferred terminal if not using kitty
         "on-click": "kitty --class nmtui -e nmtui",
@@ -43,7 +46,7 @@
     "backlight": {
         "reverse-scrolling": true,
         "interval": 1,
-        "format": " {percent}% ",
+        "format": " 󰖨 {percent}% ",
         "tooltip": false
     },
     "custom/clock": {
@@ -52,8 +55,12 @@
         "tooltip": false
     },
     "pulseaudio": {
+        "format-icons": [ "󰕿", "󰖀", "󰕾" ],
         "reverse-scrolling": true,
-        "format": " {volume}% ",
+        "format": " {icon} {volume}% ",
+        "tooltip": false
+    },
+    "bluetooth": {
         "tooltip": false
     }
 }
