@@ -37,7 +37,7 @@
     },
     "network": {
         "format-icons": [ "󰤯 ", "󰤟 ", "󰤢 ", "󰤥 ", "󰤨 " ],
-        "format-wifi": " {icon} {essid} ",
+        "format-wifi": " {essid} ",
         "format-disconnected": " disconnected ",
         // Change this to your preferred terminal if not using kitty
         "on-click": "kitty --class nmtui -e nmtui",
@@ -46,7 +46,8 @@
     "backlight": {
         "reverse-scrolling": true,
         "interval": 1,
-        "format": " 󰖨 {percent}% ",
+        "icon": "󰖨 ",
+        "format": " {percent}% ",
         "tooltip": false
     },
     "custom/clock": {
@@ -57,7 +58,7 @@
     "pulseaudio": {
         "format-icons": [ "󰕿", "󰖀", "󰕾" ],
         "reverse-scrolling": true,
-        "format": " {icon} {volume}% ",
+        "format": " {volume}% ",
         "tooltip": false
     },
     "bluetooth": {
