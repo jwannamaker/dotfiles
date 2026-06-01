@@ -10,6 +10,8 @@ export NNN_PLUGINS="p:preview-tui"
 # Tell the preview plugin to use kitty's native graphics protocol
 export NNN_FIFO="/tmp/nnn.fifo"
 
+export PATH=/usr/games/:$PATH
+
 export SPLIT=v
 export COLORTERM=truecolor
 
