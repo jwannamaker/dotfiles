@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+    <object class="GtkBox" id="body">
+        <property name="orientation">vertical</property>
+        <property name="spacing">24</property>
+        <property name="halign">center</property>
+        <property name="valign">center</property>
+
+        <!-- Clock block -->
+        <child>
+            <object class="GtkBox" id="clock-box">
+                <property name="orientation">vertical</property>
+                <property name="spacing">4</property>
+                <property name="halign">center</property>
+
+                <child>
+                    <object class="GtkLabel" id="clock">
+                        <property name="name">clock</property>
+                        <property name="label">00:00:00</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="GtkLabel" id="date">
+                        <property name="name">date</property>
+                        <property name="label">mon 1/1  12:00:00 am</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+
+        <!-- Input block -->
+        <child>
+            <object class="GtkBox" id="input-box">
+                <property name="orientation">vertical</property>
+                <property name="spacing">12</property>
+                <property name="halign">center</property>
+                <property name="width-request">320</property>
+
+                <child>
+                    <object class="GtkLabel" id="user-label">
+                        <property name="name">user-label</property>
+                        <property name="label">enter password</property>
+                        <property name="halign">start</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="GtkPasswordEntry" id="password-entry">
+                        <property name="name">password-entry</property>
+                        <property name="placeholder-text">password</property>
+                        <property name="show-peek-icon">true</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="GtkLabel" id="error-label">
+                        <property name="name">error-label</property>
+                        <property name="label"></property>
+                        <property name="halign">start</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+
+    </object>
+</interface>

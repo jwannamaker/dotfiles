@@ -1,0 +1,126 @@
+/* ── Kanagawa Wave — gtklock theme ───────────────────────────────────────── */
+
+/* ── Variables ────────────────────────────────────────────────────────────── */
+* {
+    --bg-0:         #1F1F28;
+    --bg-1:         #2A2A37;
+    --bg-2:         #363646;
+    --bg-dim:       #16161D;
+    --fg:           #DCD7BA;
+    --fg-muted:     #727169;
+    --fg-dim:       #54546D;
+    --accent:       #7E9CD8;
+    --accent-2:     #7FB4CA;
+    --green:        #98BB6C;
+    --red:          #E46876;
+    --yellow:       #DCA561;
+    --violet:       #957FB8;
+    --border:       #363646;
+}
+
+/* ── Window / backdrop ────────────────────────────────────────────────────── */
+window {
+    background-color: #16161D;
+    color: #DCD7BA;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+}
+
+/* ── Outer body box ───────────────────────────────────────────────────────── */
+#body {
+    padding: 40px 48px;
+    background-color: #1F1F28;
+    border-radius: 12px;
+    border: 1px solid #363646;
+}
+
+/* ── Clock (unused — date label carries the full string) ─────────────────── */
+#clock {
+    font-size: 0;
+    opacity: 0;
+}
+
+/* ── Date / time — matches waybar: "mon 6/1  8:03:33 am" ─────────────────── */
+#date {
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #957FB8;
+    font-family: "JetBrains Mono", "Monospace", monospace;
+}
+
+/* ── Input box wrapper ────────────────────────────────────────────────────── */
+#input-box {
+    margin-top: 8px;
+}
+
+/* ── User / prompt label ──────────────────────────────────────────────────── */
+#user-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #7E9CD8;
+    text-transform: uppercase;
+}
+
+/* ── Password entry ───────────────────────────────────────────────────────── */
+#password-entry {
+    background-color: #2A2A37;
+    color: #DCD7BA;
+    border: 1px solid #363646;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    caret-color: #7E9CD8;
+    min-width: 320px;
+}
+
+#password-entry:focus {
+    border-color: #7E9CD8;
+    background-color: #2A2A37;
+    box-shadow: 0 0 0 2px alpha(#7E9CD8, 0.25);
+    outline: none;
+}
+
+#password-entry::placeholder {
+    color: #54546D;
+}
+
+/* ── Peek icon inside entry ───────────────────────────────────────────────── */
+#password-entry image {
+    color: #54546D;
+}
+
+#password-entry image:hover {
+    color: #727169;
+}
+
+/* ── Error label ──────────────────────────────────────────────────────────── */
+#error-label {
+    font-size: 12px;
+    color: #E46876;
+    letter-spacing: 0.3px;
+    min-height: 18px;
+}
+
+/* ── gtk internals: entry text selection ─────────────────────────────────── */
+#password-entry selection {
+    background-color: alpha(#7E9CD8, 0.30);
+    color: #DCD7BA;
+}
+
+/* ── Scrollbars (if any surface ever shows one) ───────────────────────────── */
+scrollbar {
+    background-color: transparent;
+}
+
+scrollbar slider {
+    background-color: #363646;
+    border-radius: 4px;
+    min-width: 4px;
+    min-height: 4px;
+}
+
+scrollbar slider:hover {
+    background-color: #54546D;
+}
