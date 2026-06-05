@@ -21,18 +21,13 @@ client.unfocused        $sumiInk1        $sumiInk0       $fujiGray       $sumiIn
 client.urgent           $autumnRed       $autumnRed      $fujiWhite      $autumnRed       $autumnRed
 
 output eDP-1 resolution 2880x1920 position 1920 0
-output eDP-1 bg /home/johnny/pictures/great-wave-off-kanagawa-uhd-wallpaper.jpg stretch 
+output eDP-1 bg ~/pictures/great-wave-off-kanagawa-uhd-wallpaper.jpg stretch 
 output eDP-1 scale 1.75
 
 # Notifications
 exec dunst
 
-# Idle
-exec swayidle -w \
-         timeout 300 'swaylock -f -c 000000' \
-         timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-         before-sleep 'swaylock -f -c 000000'
-
+bindsym Super+l exec gtklock --layout ~/.config/gtklock/layout.xml --style ~/.config/gtklock/style.css
 
 # Input
 input type:touchpad {
