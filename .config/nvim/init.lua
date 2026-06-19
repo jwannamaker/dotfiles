@@ -147,6 +147,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map("gd", vim.lsp.buf.definition, "Go to Definition")
         map("<leader>ca", vim.lsp.buf.code_action, "Code Action")
         map("<leader>cr", vim.lsp.buf.rename, "Rename")
+        -- map("<leader>cf", vim.lsp.buf.fomat, "Code Format")
     end,
 })
 
@@ -181,6 +182,13 @@ vim.api.nvim_create_autocmd("FileType", {
 -- 6. SYSTEM & UTILITY AUTOCMDs
 -- =======================================================================
 local user_group = vim.api.nvim_create_augroup("ZenUser", { clear = true })
+
+-- Compile and run current file with Ctrl+5
+vim.keymap.set('n', '<C-5>', function()
+    local file = vim.fn.expand('%')
+    local out = vim.fn.expand('%:r')
+    vim.cmd('split | terminal g++-15 -std=c++23 -o ' .. out .. ' ' .. file .. ' && ./' .. out)
+end)
 
 -- Auto-create directory on save
 vim.api.nvim_create_autocmd("BufWritePre", {

@@ -9,7 +9,6 @@ set $menu fuzzel
 set $menu_run wmenu_path | fuzzel --dmenu | xargs -I {} swaymsg exec -- kitty -e {} 
 set $browser firefox
 
-include colorscheme
 include /etc/sway/config.d/*
 include /etc/sway/config-vars.d/*
 include /home/johnny/.config/sway/kanagawa.sway
@@ -57,10 +56,10 @@ input type:keyboard {
 
 
 # Key bindings:
-    bindsym $mod+Return exec $term
+    bindsym Ctrl+semicolon exec $term
     bindsym $mod+Ctrl+w kill
     bindsym $mod+Space exec killall -q fuzzel; exec $menu 
-    bindsym Ctrl+Return exec killall -q fuzzel; exec $menu_run
+    # bindsym Ctrl+Return exec killall -q fuzzel; exec $menu_run
     floating_modifier $mod normal
     bindsym $mod+Shift+c reload
     bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
@@ -103,19 +102,19 @@ input type:keyboard {
     bindsym $mod+Shift+0 move container to workspace number 10
 
 # Layout stuff:
-    bindsym $mod+Bar splith
-    bindsym $mod+minus splitv
-    bindsym $mod+s layout stacking
-    bindsym $mod+t layout tabbed
+    bindsym $mod+Bar splith toggle
+    bindsym $mod+minus splitv toggle
+    bindsym $mod+s layout toggle stacking
+    bindsym $mod+t layout toggle tabbed
     bindsym $mod+e layout toggle split
-    bindsym $mod+f fullscreen
+    bindsym $mod+f fullscreen toggle
     bindsym $mod+Shift+space floating toggle
 
 # Screenshots:
-    exec QT_QPA_PLATFORM=xcb flameshot
+    # exec QT_QPA_PLATFORM=xcb flameshot
     for_window [app_id="flameshot"] floating enable
     for_window [class="flameshot"] floating enable
-    bindsym Print exec flameshot gui
+    bindsym Print exec grimshot --notify --cursor savecopy anything 
 
 # Resizing containers:
 mode "resize" {
