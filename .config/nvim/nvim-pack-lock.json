@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "R.nvim": {
+      "rev": "ef081566170e20d536bfaab168eb8841c0753b1c",
+      "src": "https://github.com/R-nvim/R.nvim"
+    },
     "blink.cmp": {
       "rev": "b650e976a927be6b46487a0a610b75af111376c5",
       "src": "https://github.com/saghen/blink.cmp"
@@ -31,6 +35,10 @@
     "mini.nvim": {
       "rev": "a95dc67ecff78de138543a20c20f29f47111b122",
       "src": "https://github.com/nvim-mini/mini.nvim"
+    },
+    "nnn.nvim": {
+      "rev": "efe690293eee87558f034a83ed96157e52639cdb",
+      "src": "https://github.com/luukvbaal/nnn.nvim"
     },
     "nvim-lspconfig": {
       "rev": "f386df19b145607a33885b6110ef5c04faae42cb",

@@ -3,16 +3,23 @@
 # Set default terminal and editor
 export TERMINAL=kitty
 export EDITOR=nvim
+export VISUAL=nvim
 
-# Configure nnn plugins. 'p' triggers preview-tui
-export NNN_PLUGINS="p:preview-tui"
+export NNN_OPTS="aeHs"
+export NNN_PLUG="p:preview-tui"
+export NNN_FIFO=/tmp/nnn.fifo
+export NNN_SPLIT=h
+export NNN_SPLITSIZE=75
+export NNN_TERMINAL=kitty
+export NNN_PREVIEWDIR="${XDG_CACHE_HOME:-$HOME/.cache}/nnn/previews"
+export NNN_PREVIEWWIDTH=1920
+export NNN_PREVIEWHEIGHT=1080
+alias n='nnn -P p'
 
-# Tell the preview plugin to use kitty's native graphics protocol
-export NNN_FIFO="/tmp/nnn.fifo"
+export BAT_THEME="ansi"
 
 export PATH=/usr/games/:$PATH
 
-export SPLIT=v
 export COLORTERM=truecolor
 
 # If not running interactively, don't do anything
@@ -27,8 +34,8 @@ HISTCONTROL=ignoreboth
 # Append to the history file, don't overwrite it
 shopt -s histappend
 
-HISTSIZE=1000
-HISTFILESIZE=2000
+HISTSIZE=1000000
+HISTFILESIZE=2000000
 
 # Check the window size after each command
 shopt -s checkwinsize
@@ -92,7 +99,7 @@ man() {
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 # Some more ls aliases
-alias ll='ls -alF'
+alias ll='ls -alF --si'
 alias la='ls -A'
 alias l='ls -CF'
 
@@ -104,6 +111,15 @@ alias vim='nvim'
 alias bat='batcat'
 alias dots="/usr/bin/git --git-dir=$HOME/dotfiles/.git --work-tree=$HOME"
 alias brightness='echo "$(( ($(cat /sys/class/backlight/amdgpu_bl1/actual_brightness) * 100) / $(cat /sys/class/backlight/amdgpu_bl1/max_brightness) ))%"'
+alias quick_swatch='for i in $(seq 0 15); do printf "\e[48;5;%dm %3d \e[0m" "$i" "$i"; done; echo'
+
+config() {
+    cd ~/.config/"$1" && nvim
+}
+_config() {
+    COMPREPLY=($(compgen -W "$(ls ~/.config)" -- "${COMP_WORDS[1]}"))
+}
+complete -F _config config
 
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases

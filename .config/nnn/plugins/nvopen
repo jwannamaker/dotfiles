@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Enter-opener: send file to the running IDE nvim, or spawn it first then send.
+sel="$1"
+sock="${NVIM_IDE_SOCK:-$XDG_RUNTIME_DIR/nvim-ide.sock}"
+
+[ -z "$sel" ] && exit 0
+[ -d "$sel" ] && exit 0
+file="$(readlink -f "$sel")"
+
+# If no editor is listening, spawn one and wait for the socket to come up.
+if [ ! -S "$sock" ]; then
+    kitty --app-id nvim-ide -e nvim --listen "$sock" . &
+    for _ in $(seq 1 50); do        # wait up to ~5s
+        [ -S "$sock" ] && break
+        sleep 0.1
+    done
+fi
+
+# Socket exists but might not be accepting yet; retry the send briefly.
+for _ in $(seq 1 20); do
+    if nvim --server "$sock" --remote-tab "$file" 2>/dev/null; then
+        exit 0
+    fi
+    sleep 0.1
+done
+exit 1

@@ -1,5 +1,5 @@
 # Default foreground
-set $fujiWhite      #DCD7BA
+set $fujiWhite      #DCD7BA 
 
 # Dark foreground (statuslines)
 set $oldWhite 	    #C8C093

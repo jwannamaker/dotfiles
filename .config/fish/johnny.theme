@@ -1,0 +1,74 @@
+#!/usr/bin/fish
+
+# Kanagawa Fish shell theme
+# A template was taken and modified from Tokyonight:
+# https://github.com/folke/tokyonight.nvim/blob/main/extras/fish_tokyonight_night.fish
+set -l foreground DCD7BA normal
+set -l selection 2D4F67 brcyan
+set -l comment 727169 brblack
+set -l red C34043 red
+set -l orange FF9E64 brred
+set -l yellow C0A36E yellow
+set -l green 76946A green
+set -l purple 957FB8 magenta
+set -l cyan 7AA89F cyan
+set -l pink D27E99 brmagenta
+
+# Syntax Highlighting Colors
+set -g fish_color_normal $foreground
+set -g fish_color_command $cyan
+set -g fish_color_keyword $pink
+set -g fish_color_quote $yellow
+set -g fish_color_redirection $foreground
+set -g fish_color_end $orange
+set -g fish_color_error $red
+set -g fish_color_param $purple
+set -g fish_color_comment $comment
+set -g fish_color_selection --background=$selection
+set -g fish_color_search_match --background=$selection
+set -g fish_color_operator $green
+set -g fish_color_escape $pink
+set -g fish_color_autosuggestion $comment
+
+# Completion Pager Colors
+set -g fish_pager_color_progress $comment
+set -g fish_pager_color_prefix $cyan
+set -g fish_pager_color_completion $foreground
+set -g fish_pager_color_description $comment
+
+# fish_color_autosuggestion brblack
+# fish_color_cancel -r
+# fish_color_command blue
+# fish_color_comment red
+# fish_color_cwd green
+# fish_color_cwd_root red
+# fish_color_end green
+# fish_color_error brred
+# fish_color_escape brcyan
+# fish_color_hg_added green
+# fish_color_hg_clean green
+# fish_color_hg_copied magenta
+# fish_color_hg_deleted red
+# fish_color_hg_dirty red
+# fish_color_hg_modified yellow
+# fish_color_hg_renamed magenta
+# fish_color_hg_unmerged red
+# fish_color_hg_untracked yellow
+# fish_color_history_current --bold
+# fish_color_host normal
+# fish_color_host_remote yellow
+# fish_color_normal normal
+# fish_color_operator brcyan
+# fish_color_param cyan
+# fish_color_quote yellow
+# fish_color_redirection 'cyan'  '--bold'
+# fish_color_search_match 'bryellow'  '--background=brblack'
+# fish_color_selection 'white'  '--bold'  '--background=brblack'
+# fish_color_status red
+# fish_color_user brgreen
+# fish_color_valid_path --underline
+# fish_pager_color_completion normal
+# fish_pager_color_description 'yellow'  '-i'
+# fish_pager_color_prefix 'normal'  '--bold'  '--underline'
+# fish_pager_color_progress 'brwhite'  '--background=cyan'
+# fish_pager_color_selected_background -r

@@ -1,0 +1,154 @@
+{
+    "reload_style_on_change": true,
+    "layer": "top",
+    "position": "top",
+    "spacing": 12,
+    "margin-top": 2,
+    "margin-bottom": 0,
+    "margin-left": 24,
+    "margin-right": 24,
+    "expand-left": true,
+    "expand-right": true,
+    "modules-left": [
+        "group/power",
+        "sway/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "network",
+        "group/system"
+    ],
+    "group/power": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 600,
+            "children-class": "not-power",
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "custom/power",
+            "custom/reboot",
+            "custom/suspend",
+            "custom/hibernate"
+        ]
+    },
+    "custom/power": {
+        "format": " <span size='x-large'>⏻</span> ",
+        "on-click": "systemctl poweroff",
+        "tooltip": false
+    },
+    "custom/reboot": {
+        "format": " reboot ",
+        "on-click": "systemctl reboot",
+        "tooltip": false
+    },
+    "custom/suspend": {
+        "format": " suspend ",
+        "on-click": "systemctl suspend",
+        "tooltip": false
+    },
+    "custom/hibernate": {
+        "format": " hibernate ",
+        "on-click": "systemctl hibernate",
+        "tooltip": false
+    },
+    "group/system": {
+        "orientation": "inherit",
+        "modules": [
+            "backlight",
+            "bluetooth",
+            "battery"
+        ]
+    },
+    "battery": {
+        "format-icons": [ "󰂃", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹" ],
+        "format-discharging": " {capacity}% ",
+        "format-charging": " {capacity}% ",
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "events": {
+            "on-discharging-warning": "notify-send -u normal -i battery-warning 'low battery.'",
+            "on-discharging-critical": "notify-send -u critical -i battery-critical 'critical hit! low battery!'",
+            "on-charging-full": "notify-send -u normal -i battery-full 'optimal battery charge reached. unplug.'"
+        },
+        "tooltip": true,
+        "tooltip-format": " {timeTo} "
+    },
+    "network": {
+        "format-icons": [ "󰤯 ", "󰤟 ", "󰤢 ", "󰤥 ", "󰤨 " ],
+        "format-wifi": " {icon} ",
+        "format-disconnected": " {icon} ",
+        "on-click": "kitty --class nmtui -e nmtui",
+        "tooltip": true,
+        "tooltip-format": " {essid} "
+    },
+    "backlight": {
+        "reverse-scrolling": true,
+        "interval": 30,
+        "format-icons": "󰖨",
+        "format": " {icon} ",
+        "tooltip": true
+    },
+    // "group/clock": {
+    //     "orientation": "inherit",
+    //     "drawer": {
+    //         "transition-duration": 600,
+    //         "children-class": "not-clock",
+    //         "transition-left-to-right": false
+    //     },
+    //     "modules": [
+    //         "custom/clock",
+    //         "clock"
+    //     ]
+    // },
+    // "custom/clock": {
+    //     "exec": "~/.config/waybar/scripts/clock.sh",
+    //     "interval": 1,
+    //     "tooltip": true
+    // },
+    "clock": {
+        "locale": "en_US.UTF-8",
+        "format": " {:%I:%M:%S %p} ",
+        "interval": 1,
+        // "tooltip-format": "<span color='#C34043'><b>{:%B} {ordinal_date}, {:%Y}</b></span><span color='#C8C093'><tt>{calendar}</tt></span>",
+        "tooltip-format": "<span color='#C8C093'><tt>{calendar}</tt></span>",
+        "calendar": {
+            "iso8601": true,
+            "mode": "month",
+            "mode-mon-col": 2,
+            "weeks-pos": "left",
+            "on-scroll": -1,
+            "format": {
+                "months":  "<span color='#DCD7BA'><b>{}</b></span>",
+                "days":    "<span color='#C8C093'>{}</span>",
+                "weeks":   "<span color='#727169'><b>{}  </b></span>",
+                "weekdays":"<span color='#7E9CD8'><b>{}</b></span>",
+                "today":   "<span color='#C34043'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+    "sway/workspaces": {
+        "format": " <span>{icon}</span> ",
+        "on-click": "activate",
+        "format-icons": {
+            "focused": "󰄯",
+            "default": "󰄰"
+        }
+    },
+    "pulseaudio": {
+        "format-icons": [ "󰕿", "󰖀", "󰕾" ],
+        "reverse-scrolling": true,
+        "format": " <span size='x-large'>{icon}</span> ",
+        "tooltip": true
+    }
+
+}

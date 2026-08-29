@@ -1,0 +1,10 @@
+[include]
+autoload = false
+files = ["noctalia-config.toml", "config.toml"]
+
+[shell]
+popup_shadows = false
+
+[shell.panel]
+shadow = false
+transparency_mode = "solid"

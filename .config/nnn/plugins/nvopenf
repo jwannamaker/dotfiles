@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+NNN_FOCUS=1 exec "$(dirname "$0")/nvopen" "$@"

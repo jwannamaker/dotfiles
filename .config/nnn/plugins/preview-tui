@@ -191,6 +191,7 @@ start_preview() {
             kitty @ goto-layout splits
             # Trying to use kitty's integrated window management as the split window.
             kitty @ launch --no-response --title "preview-tui" --keep-focus \
+                --bias "$NNN_SPLITSIZE" \
                 --cwd "$PWD" "${ENVVARS[@]}" --location "${NNN_SPLIT}split" "$0" "$1" ;;
         wezterm)
             export "${ENVVARS[@]}"
@@ -516,7 +517,6 @@ preview_fifo() {
         if [ -n "$selection" ]; then
             pidkill "$PREVIEWPID"
             [ -p "$FIFO_UEBERZUG" ] && ueberzug_remove
-            [ -n "$KITTY_LISTEN_ON" ] && kitty +kitten icat --clear --stdin=no >/dev/tty 2>/dev/null
             [ "$selection" = "close" ] && break
             preview_file "$selection"
             printf "%s" "$selection" > "$CURSEL"

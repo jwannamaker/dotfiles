@@ -1,0 +1,5 @@
+new_tab editor
+launch nvim --listen /run/user/1000/nvim-ide.sock .
+new_tab output
+launch
+focus_matching_window cmdline:nvim
