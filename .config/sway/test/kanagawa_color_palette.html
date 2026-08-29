@@ -1,100 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width"/>
+        <title>Kanagawa Palette</title>
+    <style>
+        :root {
+            --sumi-ink-0: #16161D;
+            --sumi-ink-1: #181820;
+            --sumi-ink-2: #1a1a22;
+            --sumi-ink-3: #1F1F28;
+            --sumi-ink-4: #2A2A37;
+            --sumi-ink-5: #363646;
+            --sumi-ink-6: #54546D;
+            --wave-blue-1: #223249;
+            --wave-blue-2: #2D4F67;
+            --winter-green: #2B3328;
+            --winter-yellow: #49443C;
+            --winter-red: #43242B;
+            --winter-blue: #252535;
+            --autumn-green: #76946A;
+            --autumn-red: #C34043;
+            --autumn-yellow: #DCA561;
+            --samurai-red: #E82424;
+            --ronin-yellow: #FF9E3B;
+            --wave-aqua-1: #6A9589;
+            --dragon-blue: #658594;
+            --old-white: #C8C093;
+            --fuji-white: #DCD7BA;
+            --fuji-gray: #727169;
+            --oni-violet: #957FB8;
+            --oni-violet-2: #b8b4d0;
+            --crystal-blue: #7E9CD8;
+            --spring-violet-1: #938AA9;
+            --spring-violet-2: #9CABCA;
+            --spring-blue: #7FB4CA;
+            --light-blue: #A3D4D5;
+            --wave-aqua-2: #7AA89F;
+            --spring-green: #98BB6C;
+            --boat-yellow-1: #938056;
+            --boat-yellow-2: #C0A36E;
+            --carp-yellow: #E6C384;
+            --sakura-pink: #D27E99;
+            --wave-red: #E46876;
+            --peach-red: #FF5D62;
+            --surimi-orange: #FFA066;
+            --katana-gray: #717C7C;
+            --dragon-black-0: #0d0c0c;
+            --dragon-black-1: #12120f;
+            --dragon-black-2: #1D1C19;
+            --dragon-black-3: #181616;
+            --dragon-black-4: #282727;
+            --dragon-black-5: #393836;
+            --dragon-black-6: #625e5a;
+            --dragon-white: #c5c9c5;
+            --dragon-green: #87a987;
+            --dragon-green-2: #8a9a7b;
+            --dragon-pink: #a292a3;
+            --dragon-orange: #b6927b;
+            --dragon-orange-2: #b98d7b;
+            --dragon-gray: #a6a69c;
+            --dragon-gray-2: #9e9b93;
+            --dragon-gray-3: #7a8382;
+            --dragon-blue-2: #8ba4b0;
+            --dragon-violet: #8992a7;
+            --dragon-red: #c4746e;
+            --dragon-aqua: #8ea4a2;
+            --dragon-ash: #737c73;
+            --dragon-teal: #949fb5;
+            --dragon-yellow: #c4b28a;
+            --lotus-ink-1: #545464;
+            --lotus-ink-2: #43436c;
+            --lotus-gray: #dcd7ba;
+            --lotus-gray-2: #716e61;
+            --lotus-gray-3: #8a8980;
+            --lotus-white-0: #d5cea3;
+            --lotus-white-1: #dcd5ac;
+            --lotus-white-2: #e5ddb0;
+            --lotus-white-3: #f2ecbc;
+            --lotus-white-4: #e7dba0;
+            --lotus-white-5: #e4d794;
+            --lotus-violet-1: #a09cac;
+            --lotus-violet-2: #766b90;
+            --lotus-violet-3: #c9cbd1;
+            --lotus-violet-4: #624c83;
+            --lotus-blue-1: #c7d7e0;
+            --lotus-blue-2: #b5cbd2;
+            --lotus-blue-3: #9fb5c9;
+            --lotus-blue-4: #4d699b;
+            --lotus-blue-5: #5d57a3;
+            --lotus-green: #6f894e;
+            --lotus-green-2: #6e915f;
+            --lotus-green-3: #b7d0ae;
+            --lotus-pink: #b35b79;
+            --lotus-orange: #cc6d00;
+            --lotus-orange-2: #e98a00;
+            --lotus-yellow: #77713f;
+            --lotus-yellow-2: #836f4a;
+            --lotus-yellow-3: #de9800;
+            --lotus-yellow-4: #f9d791;
+            --lotus-red: #c84053;
+            --lotus-red-2: #d7474b;
+            --lotus-red-3: #e82424;
+            --lotus-red-4: #d9a594;
+            --lotus-aqua: #597b75;
+            --lotus-aqua-2: #5e857a;
+            --lotus-teal-1: #4e8ca2;
+            --lotus-teal-2: #6693bf;
+            --lotus-teal-3: #5a7785;
+            --lotus-cyan: #d7e3d8;
+        }
+        * {
+            background: var(--sumi-ink-3);
+            color: var(--fuji-white);
+        }
+        .palette { 
+            padding: 1.5rem 1rem 2rem; 
+            font-family: var(--font-mono); 
+        }
+        .group { 
+            margin-bottom: 1.5rem; 
+        }
+        .swatches { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 6px; 
+        }
+        .swatch { 
+            width: 120px; 
+            border-radius: 6px; 
+            overflow: hidden; 
+            flex-shrink: 0; 
+        }
+        .swatch-color { 
+            height: 80px; 
+        }
+        .swatch-name { 
+            font-size: 9px; 
+            line-height: 1.3; 
+            padding: 4px 5px; 
+            background: var(--color-background-secondary); 
+            color: var(--color-text-secondary); 
+            word-break: normal; 
+        }
+    </style>
 
-<style>
-  .palette { padding: 1.5rem 1rem 2rem; font-family: var(--font-mono); }
-  .group { margin-bottom: 1.5rem; }
-  .group-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--color-border-tertiary); }
-  .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
-  .swatch { width: 80px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(128,128,128,0.15); flex-shrink: 0; }
-  .swatch-color { height: 44px; }
-  .swatch-name { font-size: 9px; line-height: 1.3; padding: 4px 5px; background: var(--color-background-secondary); color: var(--color-text-secondary); word-break: break-all; }
-</style>
-<div class="palette">
-<script>
-const groups = [
-  { label: "Blacks & Very Dark", colors: [
-    ["#0d0c0c","dragonBlack0"],["#12120f","dragonBlack1"],["#181616","dragonBlack3"],
-    ["#1D1C19","dragonBlack2"],["#16161D","sumiInk0"],["#181820","sumiInk1"],
-    ["#1a1a22","sumiInk2"],["#1F1F28","sumiInk3"],["#252535","winterBlue"],
-    ["#282727","dragonBlack4"],["#2A2A37","sumiInk4"],["#2B3328","winterGreen"],
-    ["#393836","dragonBlack5"],["#363646","sumiInk5"],
-  ]},
-  { label: "Grays & Neutrals", colors: [
-    ["#43242B","winterRed"],["#49443C","winterYellow"],["#54546D","sumiInk6"],
-    ["#625e5a","dragonBlack6"],["#716e61","lotusGray2"],["#717C7C","katanaGray"],
-    ["#727169","fujiGray"],["#737c73","dragonAsh"],["#7a8382","dragonGray3"],
-    ["#8a8980","lotusGray3"],["#9e9b93","dragonGray2"],["#a6a69c","dragonGray"],
-  ]},
-  { label: "Whites & Creams", colors: [
-    ["#C8C093","oldWhite"],["#c5c9c5","dragonWhite"],["#dcd7ba","lotusGray"],
-    ["#DCD7BA","fujiWhite"],["#d5cea3","lotusWhite0"],["#dcd5ac","lotusWhite1"],
-    ["#e5ddb0","lotusWhite2"],["#e7dba0","lotusWhite4"],["#e4d794","lotusWhite5"],
-    ["#f2ecbc","lotusWhite3"],["#d7e3d8","lotusCyan"],["#c9cbd1","lotusViolet3"],
-    ["#c7d7e0","lotusBlue1"],["#b5cbd2","lotusBlue2"],
-  ]},
-  { label: "Reds", colors: [
-    ["#E82424","samuraiRed"],["#e82424","lotusRed3"],["#c84053","lotusRed"],
-    ["#C34043","autumnRed"],["#d7474b","lotusRed2"],["#c4746e","dragonRed"],
-    ["#E46876","waveRed"],["#FF5D62","peachRed"],["#d9a594","lotusRed4"],
-  ]},
-  { label: "Pinks", colors: [
-    ["#b35b79","lotusPink"],["#D27E99","sakuraPink"],["#a292a3","dragonPink"],
-  ]},
-  { label: "Oranges", colors: [
-    ["#cc6d00","lotusOrange"],["#b6927b","dragonOrange"],["#b98d7b","dragonOrange2"],
-    ["#e98a00","lotusOrange2"],["#FF9E3B","roninYellow"],["#FFA066","surimiOrange"],
-  ]},
-  { label: "Yellows", colors: [
-    ["#77713f","lotusYellow"],["#836f4a","lotusYellow2"],["#938056","boatYellow1"],
-    ["#C0A36E","boatYellow2"],["#DCA561","autumnYellow"],["#c4b28a","dragonYellow"],
-    ["#E6C384","carpYellow"],["#de9800","lotusYellow3"],["#f9d791","lotusYellow4"],
-  ]},
-  { label: "Greens", colors: [
-    ["#6f894e","lotusGreen"],["#6e915f","lotusGreen2"],["#76946A","autumnGreen"],
-    ["#8a9a7b","dragonGreen2"],["#87a987","dragonGreen"],["#98BB6C","springGreen"],
-    ["#b7d0ae","lotusGreen3"],
-  ]},
-  { label: "Teals & Aquas", colors: [
-    ["#597b75","lotusAqua"],["#5e857a","lotusAqua2"],["#6A9589","waveAqua1"],
-    ["#7AA89F","waveAqua2"],["#8ea4a2","dragonAqua"],["#5a7785","lotusTeal3"],
-    ["#4e8ca2","lotusTeal1"],["#A3D4D5","lightBlue"],
-  ]},
-  { label: "Blues", colors: [
-    ["#223249","waveBlue1"],["#2D4F67","waveBlue2"],["#43436c","lotusInk2"],
-    ["#545464","lotusInk1"],["#4d699b","lotusBlue4"],["#658594","dragonBlue"],
-    ["#6693bf","lotusTeal2"],["#7E9CD8","crystalBlue"],["#7FB4CA","springBlue"],
-    ["#8ba4b0","dragonBlue2"],["#949fb5","dragonTeal"],["#9fb5c9","lotusBlue3"],
-    ["#9CABCA","springViolet2"],
-  ]},
-  { label: "Violets & Purples", colors: [
-    ["#624c83","lotusViolet4"],["#5d57a3","lotusBlue5"],["#766b90","lotusViolet2"],
-    ["#8992a7","dragonViolet"],["#938AA9","springViolet1"],["#957FB8","oniViolet"],
-    ["#a09cac","lotusViolet1"],["#b8b4d0","oniViolet2"],
-  ]},
-];
-
-function luminance(hex) {
-  const r = parseInt(hex.slice(1,3),16)/255;
-  const g = parseInt(hex.slice(3,5),16)/255;
-  const b = parseInt(hex.slice(5,7),16)/255;
-  const f = c => c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055,2.4);
-  return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);
-}
-
-const container = document.currentScript.parentElement;
-groups.forEach(g => {
-  const section = document.createElement('div');
-  section.className = 'group';
-  section.innerHTML = `<div class="group-label">${g.label}</div><div class="swatches"></div>`;
-  const grid = section.querySelector('.swatches');
-  g.colors.forEach(([hex, name]) => {
-    const lum = luminance(hex);
-    const textColor = lum > 0.35 ? '#1a1a1a' : '#f0f0f0';
-    const s = document.createElement('div');
-    s.className = 'swatch';
-    s.innerHTML = `<div class="swatch-color" style="background:${hex};"></div><div class="swatch-name">${name}<br><span style="opacity:0.6">${hex.toUpperCase()}</span></div>`;
-    grid.appendChild(s);
-  });
-  container.appendChild(section);
-});
-</script>
-</div>
+</head>
+<body>
+    <div class="palette">
+        <script>
+            const colors = [
+                ["sumi-ink-0", "#16161D"],
+                ["sumi-ink-1", "#181820"],
+                ["sumi-ink-2", "#1a1a22"],
+                ["sumi-ink-3", "#1F1F28"],
+                ["sumi-ink-4", "#2A2A37"],
+                ["sumi-ink-5", "#363646"],
+                ["sumi-ink-6", "#54546D"],
+                ["wave-blue-1", "#223249"],
+                ["wave-blue-2", "#2D4F67"],
+                ["winter-green", "#2B3328"],
+                ["winter-yellow", "#49443C"],
+                ["winter-red", "#43242B"],
+                ["winter-blue", "#252535"],
+                ["autumn-green", "#76946A"],
+                ["autumn-red", "#C34043"],
+                ["autumn-yellow", "#DCA561"],
+                ["samurai-red", "#E82424"],
+                ["ronin-yellow", "#FF9E3B"],
+                ["wave-aqua-1", "#6A9589"],
+                ["dragon-blue", "#658594"],
+                ["old-white", "#C8C093"],
+                ["fuji-white", "#DCD7BA"],
+                ["fuji-gray", "#727169"],
+                ["oni-violet", "#957FB8"],
+                ["oni-violet-2", "#b8b4d0"],
+                ["crystal-blue", "#7E9CD8"],
+                ["spring-violet-1", "#938AA9"],
+                ["spring-violet-2", "#9CABCA"],
+                ["spring-blue", "#7FB4CA"],
+                ["light-blue", "#A3D4D5"],
+                ["wave-aqua-2", "#7AA89F"],
+                ["spring-green", "#98BB6C"],
+                ["boat-yellow-1", "#938056"],
+                ["boat-yellow-2", "#C0A36E"],
+                ["carp-yellow", "#E6C384"],
+                ["sakura-pink", "#D27E99"],
+                ["wave-red", "#E46876"],
+                ["peach-red", "#FF5D62"],
+                ["surimi-orange", "#FFA066"],
+                ["katana-gray", "#717C7C"],
+                ["dragon-black-0", "#0d0c0c"],
+                ["dragon-black-1", "#12120f"],
+                ["dragon-black-2", "#1D1C19"],
+                ["dragon-black-3", "#181616"],
+                ["dragon-black-4", "#282727"],
+                ["dragon-black-5", "#393836"],
+                ["dragon-black-6", "#625e5a"],
+                ["dragon-white", "#c5c9c5"],
+                ["dragon-green", "#87a987"],
+                ["dragon-green-2", "#8a9a7b"],
+                ["dragon-pink", "#a292a3"],
+                ["dragon-orange", "#b6927b"],
+                ["dragon-orange-2", "#b98d7b"],
+                ["dragon-gray", "#a6a69c"],
+                ["dragon-gray-2", "#9e9b93"],
+                ["dragon-gray-3", "#7a8382"],
+                ["dragon-blue-2", "#8ba4b0"],
+                ["dragon-violet", "#8992a7"],
+                ["dragon-red", "#c4746e"],
+                ["dragon-aqua", "#8ea4a2"],
+                ["dragon-ash", "#737c73"],
+                ["dragon-teal", "#949fb5"],
+                ["dragon-yellow", "#c4b28a"],
+                ["lotus-ink-1", "#545464"],
+                ["lotus-ink-2", "#43436c"],
+                ["lotus-gray", "#dcd7ba"],
+                ["lotus-gray-2", "#716e61"],
+                ["lotus-gray-3", "#8a8980"],
+                ["lotus-white-0", "#d5cea3"],
+                ["lotus-white-1", "#dcd5ac"],
+                ["lotus-white-2", "#e5ddb0"],
+                ["lotus-white-3", "#f2ecbc"],
+                ["lotus-white-4", "#e7dba0"],
+                ["lotus-white-5", "#e4d794"],
+                ["lotus-violet-1", "#a09cac"],
+                ["lotus-violet-2", "#766b90"],
+                ["lotus-violet-3", "#c9cbd1"],
+                ["lotus-violet-4", "#624c83"],
+                ["lotus-blue-1", "#c7d7e0"],
+                ["lotus-blue-2", "#b5cbd2"],
+                ["lotus-blue-3", "#9fb5c9"],
+                ["lotus-blue-4", "#4d699b"],
+                ["lotus-blue-5", "#5d57a3"],
+                ["lotus-green", "#6f894e"],
+                ["lotus-green-2", "#6e915f"],
+                ["lotus-green-3", "#b7d0ae"],
+                ["lotus-pink", "#b35b79"],
+                ["lotus-orange", "#cc6d00"],
+                ["lotus-orange-2", "#e98a00"],
+                ["lotus-yellow", "#77713f"],
+                ["lotus-yellow-2", "#836f4a"],
+                ["lotus-yellow-3", "#de9800"],
+                ["lotus-yellow-4", "#f9d791"],
+                ["lotus-red", "#c84053"],
+                ["lotus-red-2", "#d7474b"],
+                ["lotus-red-3", "#e82424"],
+                ["lotus-red-4", "#d9a594"],
+                ["lotus-aqua", "#597b75"],
+                ["lotus-aqua-2", "#5e857a"],
+                ["lotus-teal-1", "#4e8ca2"],
+                ["lotus-teal-2", "#6693bf"],
+                ["lotus-teal-3", "#5a7785"],
+                ["lotus-cyan", "#d7e3d8"],
+            ];
+            const container = document.currentScript.parentElement;
+            const grid = document.createElement('div');
+            grid.className = 'swatches';
+            colors.forEach(([varName, hex]) => {
+                const s = document.createElement('div');
+                s.className = 'swatch';
+                s.innerHTML = `<div class="swatch-color" style="background:var(--${varName});"></div><div class="swatch-name">${varName}<br><span>${hex.toUpperCase()}</span></div>`;
+                grid.appendChild(s);
+            });
+            container.appendChild(grid);
+        </script>
+    </div>
+</body>
+</html>

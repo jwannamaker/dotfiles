@@ -2,6 +2,7 @@
     "reload_style_on_change": true,
     "layer": "top",
     "position": "top",
+    "fixed-center": true,
     "spacing": 12,
     "margin-top": 2,
     "margin-bottom": 0,
@@ -14,7 +15,7 @@
         "sway/workspaces"
     ],
     "modules-center": [
-        "clock"
+        "group/clock"
     ],
     "modules-right": [
         "network",
@@ -29,92 +30,110 @@
         },
         "modules": [
             "custom/power",
+            "custom/lock",
             "custom/reboot",
-            "custom/suspend",
             "custom/hibernate"
         ]
     },
     "custom/power": {
-        "format": " <span size='x-large'>⏻</span> ",
+        "format": " <span size='medium'>⏻</span> ",
         "on-click": "systemctl poweroff",
         "tooltip": false
     },
     "custom/reboot": {
-        "format": " reboot ",
+        "format": " <span size='x-large'>󰜉</span> ",
         "on-click": "systemctl reboot",
-        "tooltip": false
-    },
-    "custom/suspend": {
-        "format": " suspend ",
-        "on-click": "systemctl suspend",
-        "tooltip": false
+        "tooltip": true,
+        "tooltip-format": " reboot "
     },
     "custom/hibernate": {
-        "format": " hibernate ",
+        "format": " <span size='x-large'>󰤄</span> ",
         "on-click": "systemctl hibernate",
-        "tooltip": false
+        "tooltip": true,
+        "tooltip-format": " hibernate "
+    },
+    "custom/lock": {
+        "format": " <span size='large'></span> ",
+        "on-click": "gtklock",
+        "tooltip": true,
+        "tooltip-format": " lock "
     },
     "group/system": {
         "orientation": "inherit",
         "modules": [
             "backlight",
+            "pulseaudio",
             "bluetooth",
             "battery"
         ]
     },
     "battery": {
-        "format-icons": [ "󰂃", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹" ],
-        "format-discharging": " {capacity}% ",
-        "format-charging": " {capacity}% ",
+        "format-icons": {
+            // "default": [ "󰂎", "󱊡", "󱊢", "󱊣" ],
+            "default": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            // "charging": [ "󰢟", "󱊤", "󱊥", "󱊦" ]
+            "charging": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+            // "charging": [ "󰂄" ]
+        },
+        "format": " <span size='150%'>{icon}</span> ",
+        "format-charging": " <span size='150%'>{icon}</span> ",
         "states": {
             "warning": 30,
             "critical": 15
         },
         "events": {
             "on-discharging-warning": "notify-send -u normal -i battery-warning 'low battery.'",
-            "on-discharging-critical": "notify-send -u critical -i battery-critical 'critical hit! low battery!'",
+            "on-discharging-critical": "notify-send -u critical -i battery-critical 'critically low battery!'",
             "on-charging-full": "notify-send -u normal -i battery-full 'optimal battery charge reached. unplug.'"
         },
         "tooltip": true,
         "tooltip-format": " {timeTo} "
     },
+    "bluetooth": {
+        "format": " <span size='110%'>󰂯</span> ",
+        "format-connected": " <span size='110%'>󰂱</span> {device_alias} ",
+        "format-disabled": " <span size='110%'>󰂲</span> ",
+        "on-click": "kitty --class bluetui -e bluetui",
+        "on-click-right": "rfkill toggle bluetooth",
+        "tooltip-format": " {controller_alias}\t{status} \n {num_connections} devices connected ",
+        "tooltip-format-connected": " {controller_alias} \t{status} \n {device_enumerate} ",
+        "tooltip-format-enumerate-connected": "{device_alias} \tMAC: {device_address}"
+    },
     "network": {
-        "format-icons": [ "󰤯 ", "󰤟 ", "󰤢 ", "󰤥 ", "󰤨 " ],
-        "format-wifi": " {icon} ",
-        "format-disconnected": " {icon} ",
+        // "format-icons": [ "󰤟 ", "󰤢 ", "󰤥 ", "󰤨 " ],
+        "format-icons": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+        "format-wifi": " <span size='150%'>{icon}</span> ",
+        "format-disconnected": " <span size='large'>󰤮 </span> ",
         "on-click": "kitty --class nmtui -e nmtui",
-        "tooltip": true,
+        "tooltip": false,
         "tooltip-format": " {essid} "
     },
     "backlight": {
         "reverse-scrolling": true,
         "interval": 30,
-        "format-icons": "󰖨",
-        "format": " {icon} ",
-        "tooltip": true
+        "format-icons": [ "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "" ], 
+        // "format-icons": [ "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓", "󱩔", "󱩕", "󱩖", "󰛨" ],
+        "format": " <span size='150%'>{icon}</span> ",
+        "tooltip": false
     },
-    // "group/clock": {
-    //     "orientation": "inherit",
-    //     "drawer": {
-    //         "transition-duration": 600,
-    //         "children-class": "not-clock",
-    //         "transition-left-to-right": false
-    //     },
-    //     "modules": [
-    //         "custom/clock",
-    //         "clock"
-    //     ]
-    // },
-    // "custom/clock": {
-    //     "exec": "~/.config/waybar/scripts/clock.sh",
-    //     "interval": 1,
-    //     "tooltip": true
-    // },
+    "group/clock": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/date",
+            "clock",
+            "custom/time"
+        ]
+    },
+    "custom/date": {
+        "exec": "~/.config/waybar/scripts/date.sh",
+        "interval": 120,
+        "tooltip": false
+    },
     "clock": {
         "locale": "en_US.UTF-8",
-        "format": " {:%I:%M:%S %p} ",
+        // "format": "  󰃮  ",
+        "format": " <span size='x-large'> </span>",
         "interval": 1,
-        // "tooltip-format": "<span color='#C34043'><b>{:%B} {ordinal_date}, {:%Y}</b></span><span color='#C8C093'><tt>{calendar}</tt></span>",
         "tooltip-format": "<span color='#C8C093'><tt>{calendar}</tt></span>",
         "calendar": {
             "iso8601": true,
@@ -136,6 +155,11 @@
             "on-scroll-down": "shift_down"
         }
     },
+    "custom/time": {
+        "exec": "~/.config/waybar/scripts/time.sh",
+        "interval": 1,
+        "tooltip": false
+    },
     "sway/workspaces": {
         "format": " <span>{icon}</span> ",
         "on-click": "activate",
@@ -145,10 +169,14 @@
         }
     },
     "pulseaudio": {
-        "format-icons": [ "󰕿", "󰖀", "󰕾" ],
+        // "format-icons": [ "", " ", " " ],
+        "format-icons": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
         "reverse-scrolling": true,
         "format": " <span size='x-large'>{icon}</span> ",
-        "tooltip": true
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip": true,
+        "tooltip-format": " {desc}  {volume}% "
     }
 
 }

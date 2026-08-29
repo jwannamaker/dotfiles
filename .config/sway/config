@@ -2,6 +2,7 @@ include /etc/sway/config.d/*
 include /etc/sway/config-vars.d/*
 
 set $mod Mod1
+set $ipc noctalia msg
 set $left h
 set $down j
 set $up k
@@ -118,23 +119,19 @@ set $lotus-cyan #d7e3d8
 
 # Target Structure:     border             background        text             indicator         child_border
 client.focused          $sumi-ink-1        $sumi-ink-1       $boat-yellow-1   $lotus-aqua       $lotus-teal-3
-# client.focused          $sumi-ink-1        $sumi-ink-1       $boat-yellow-1   $lotus-aqua       $dragon-blue
 client.focused_inactive $sumi-ink-1        $sumi-ink-1       $old-white       $wave-blue-1      $wave-blue-1
 client.unfocused        $sumi-ink-1        $sumi-ink-0       $old-white       $sumi-ink-2       $sumi-ink-1
 client.urgent           $autumn-red        $autumn-red       $old-white       $autumn-red       $autumn-red
 
 output eDP-1 {
     resolution 2880x1920 position 1920 0
-    # bg /home/johnny/pictures/pixel-art-dark-waterfall.png stretch 
-    # bg /home/johnny/pictures/japanese-street.gif stretch
-    # bg /home/johnny/pictures/desaturated-great-wave.jpg stretch
-    # bg /home/johnny/pictures/pixel-art-sin-of-man.png stretch 
     bg /home/johnny/pictures/desaturated-traditional-japanese-autumn-wallpaper.png stretch
     scale 1.5
 }
 
 xwayland enable
-exec_always dunst
+exec_always noctalia
+# exec_always swaybg --image /home/johnny/pictures/desaturated-traditional-japanese-autumn-wallpaper.png --mode stretch
 
 input type:touchpad {
       dwt enabled
@@ -142,28 +139,26 @@ input type:touchpad {
       natural_scroll enabled
       middle_emulation enabled
       accel_profile adaptive
-      pointer_accel 0.75
-      scroll_factor 1.5
+      pointer_accel 0.65
+      scroll_factor 1.35
 }
 
-input type:keyboard {
+input "1:1:AT_Translated_Set_2_keyboard" {
       xkb_layout "us"
       xkb_options "ctrl:swapcaps"
 }
 
 default_orientation auto
 
-font pango:JetBrains Mono 12
-font JetBrains Mono 12
+font pango:JetBrains Mono 14
+font JetBrains Mono 14
 default_border pixel 2
 default_floating_border pixel 2
 title_align center
 smart_gaps off
-gaps left 8
-gaps top 8
-gaps right 12
-gaps bottom 12
-gaps inner 12
+gaps inner 20
+gaps outer 8
+gaps top 0
 
 bindsym $mod+b exec dunst "border resize mode", mode "border resize"
 mode "border resize" {
@@ -177,6 +172,11 @@ mode "border resize" {
     bindsym Shift+$up gaps top all plus 1
     bindsym Shift+$right gaps right all plus 1
 
+    bindsym Ctrl+$left gaps inner all plus 1
+    bindsym Ctrl+$down gaps outer all minus 1
+    bindsym Ctrl+$up gaps inner all plus 1
+    bindsym Ctrl+$right gaps outer all minus 1
+
     bindsym Return mode "default"
     bindsym Escape mode "default"
     bindsym q mode "default"
@@ -188,21 +188,19 @@ shadows enable
 shadows_on_csd enable
 shadow_blur_radius 1
 shadow_color #000000
-shadow_offset 7 9
- 
+shadow_offset 8 9
 
-    for_window [app_id="nmtui"] floating enable
-# Figure out how to force magic the gathering into a filling tile?
-    # for_window [app_id=""] floating enable
+    for_window [app_id="nmtui"] floating enable, resize set 800 600, move position center
+    for_window [app_id="bluetui"] floating enable, resize set 800 600, move position center
     
     bindsym $mod+n exec ~/.local/bin/ide
     bindgesture swipe:3:right workspace prev
     bindgesture swipe:3:left workspace next
-    bindsym Super+l exec gtklock --layout ~/.config/gtklock/layout.xml --style ~/.config/gtklock/style.css
-    bindsym Super+f exec $browser
+    # bindsym Super+l exec gtklock --layout ~/.config/gtklock/layout.xml --style ~/.config/gtklock/style.css
+    # bindsym Super+f exec $browser
     bindsym Ctrl+semicolon exec $term
     bindsym $mod+w kill
-    bindsym $mod+Space exec killall -q fuzzel; exec $menu 
+    # bindsym $mod+Space exec killall -q fuzzel; exec $menu 
     bindsym $mod+Shift+c reload
     bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
         
@@ -243,11 +241,21 @@ shadow_offset 7 9
     bindsym $mod+Shift+space floating toggle
 
     bindsym Print exec grimshot --notify --cursor copy anything 
+    bindsym Shift+Print exec grimshot --notify --cursor save anything
     bindsym --locked XF86AudioMute exec wpctl set-mute 56 toggle 
     bindsym --locked XF86AudioLowerVolume exec wpctl set-volume 56 1%- 
     bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume 56 1%+
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 1%- 
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 1%+ 
+    bindsym $mod+space exec $ipc panel-toggle launcher
+    bindsym $mod+s exec $ipc panel-toggle control-center
+    bindsym $mod+comma exec $ipc settings-toggle
+
+    # bindsym --locked XF86AudioRaiseVolume exec $ipc volume-up
+    # bindsym --locked XF86AudioLowerVolume exec $ipc volume-down
+    # bindsym --locked XF86AudioMute exec $ipc volume-mute
+    # bindsym --locked XF86MonBrightnessUp exec $ipc brightness-up
+    # bindsym --locked XF86MonBrightnessDown exec $ipc brightness-down
 
 bindsym $mod+r exec dunst "resize mode", mode "resize"
 mode "resize" {
@@ -260,10 +268,39 @@ mode "resize" {
     bindsym Escape mode "default"
     bindsym q mode "default"
 }
-
 bar {
-    swaybar_command waybar
+    swaybar_command noctalia
 }
 
-swaynag_command dunst
+# swaynag_command dunst
 
+layer_effects "noctalia-bar-default" {
+    blur disable
+    corner_radius 8
+    shadows enable
+    shadows_on_csd enable
+    shadow_blur_radius 5
+    shadow_color #000000
+    shadow_offset 8 9
+}
+
+
+layer_effects "noctalia-panel" {
+    blur disable
+    corner_radius 8
+    shadows enable
+    shadows_on_csd enable
+    shadow_blur_radius 1
+    shadow_color #000000
+    shadow_offset 8 9
+}
+
+layer_effects "noctalia-attached-panel" {
+    blur disable
+    corner_radius 8
+    shadows enable
+    shadows_on_csd enable
+    shadow_blur_radius 1
+    shadow_color #000000
+    shadow_offset 8 9
+}

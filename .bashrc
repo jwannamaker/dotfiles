@@ -9,7 +9,7 @@ export NNN_OPTS="aeHs"
 export NNN_PLUG="p:preview-tui"
 export NNN_FIFO=/tmp/nnn.fifo
 export NNN_SPLIT=h
-export NNN_SPLITSIZE=75
+export NNN_SPLITSIZE=30
 export NNN_TERMINAL=kitty
 export NNN_PREVIEWDIR="${XDG_CACHE_HOME:-$HOME/.cache}/nnn/previews"
 export NNN_PREVIEWWIDTH=1920
@@ -113,6 +113,9 @@ alias dots="/usr/bin/git --git-dir=$HOME/dotfiles/.git --work-tree=$HOME"
 alias brightness='echo "$(( ($(cat /sys/class/backlight/amdgpu_bl1/actual_brightness) * 100) / $(cat /sys/class/backlight/amdgpu_bl1/max_brightness) ))%"'
 alias quick_swatch='for i in $(seq 0 15); do printf "\e[48;5;%dm %3d \e[0m" "$i" "$i"; done; echo'
 
+monthly_journal_entry=$(echo $(date +%B) | tr '[:upper:]' '[:lower:]') 
+alias braindump="nvim $HOME/documents/.notes/$monthly_journal_entry.md" 
+
 config() {
     cd ~/.config/"$1" && nvim
 }
@@ -136,3 +139,5 @@ fi
 
 # Uncomment this later if you want to swap back to Starship prompt:
 # eval "$(starship init bash)"
+
+. "$HOME/.local/share/../bin/env"

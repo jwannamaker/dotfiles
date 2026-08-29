@@ -106,8 +106,8 @@
 
 
 * {
-    font-family: "JetBrains Mono", "FontAwesome", monospace;
-    font-size: 14.5px;
+    font-family: "AtkynsonMono Nerd Font", "PercentDials", monospace;
+    font-size: 18px;
     min-height: 0;
 }
 
@@ -122,6 +122,9 @@ window#waybar {
     box-shadow: none;
 }
 
+/* #group-power, */
+/* #group-clock, */
+/* #group-system,  */
 .modules-left>widget>*,
 .modules-center>widget>*,
 .modules-right>widget>* {
@@ -129,14 +132,11 @@ window#waybar {
     background-color: @sumi-ink-3;
     color: @fuji-white;
     border-radius: 9999px;
-    padding: 0.25rem;
+    /* padding: 0.25rem 0.68rem; */
+    padding: 0;
     margin: 6px 12px 12px 6px;
     box-shadow: 7px 7px 0px 0px #000000;
-    /* border-left: 4px solid @lotus-teal-2;  */
-    /* border-top: 4px solid @lotus-teal-2; */
-    /* border-right: 0px solid alpha(@lotus-teal-2, 0.4); */
-    /* border-bottom: 0px solid alpha(@lotus-teal-2, 0.4); */
-    background-clip: padding-box;
+    background-clip: border-box;
 }
 
 .modules-left>widget>*:hover,
@@ -144,23 +144,23 @@ window#waybar {
 .modules-right>widget>*:hover {
     background-color: alpha(@wave-blue-1, 1);
     margin: 6px 12px 12px 6px;
-    box-shadow: 8px 9px 0px 0px #000000;
-    /* border-left: 0px solid alpha(@lotus-teal-2, 0.1);  */
-    /* border-top: 0px solid alpha(@lotus-teal-2, 0.1); */
-    /* border-right: 4px solid alpha(@dragon-black-3, 1.9); */
-    /* border-bottom: 4px solid alpha(@dragon-black-3, 1.9); */
+    box-shadow: 6px 9px 0px 0px #000000;
 }
 
+#group-power>widget>* label,
+#group-system>widget>* label,
+#group-clock>widget>* label,
 .modules-left>widget>* label,
 .modules-center>widget>* label,
-.modules-right>widget>* label, 
+.modules-right>widget>* label,
 .modules-left>widget>* box,
 .modules-center>widget>* box,
 .modules-right>widget>* box {
     border-radius: 9999px;
     background: transparent;
     margin: 0;
-    padding: 0;
+    padding: 0.19rem 0.38rem;
+    min-height: 0;
 }
 
 .modules-left>widget>*>*,
@@ -170,16 +170,28 @@ window#waybar {
     padding: 0;
 }
 
+#battery,
 #custom-power,
 #custom-reboot,
 #custom-suspend,
-#custom-hibernate {
-    transition: all 0.6s ease;
+#custom-hibernate,
+#bluetooth,
+#clock,
+#custom-clock,
+#pulseaudio,
+#network,
+#backlight {
+    transition: all 0.3s ease;
     background-clip: border-box;
 }
 
-#custom-power:hover {
+#custom-power {
     background: @autumn-red;
+    color: @fuji-white;
+}
+
+#custom-power:hover {
+    background: @winter-red;
     color: @fuji-white;
 }
 
@@ -198,18 +210,38 @@ window#waybar {
     color: @fuji-white;
 }
 
+#group-power > widget > *:not(:first-child),
+#group-system > widget > *:not(:first-child),
+#group-clock > widget > *:not(:first-child) {
+    border-left: 2px solid @sumi-ink-5;
+}
+
+#group-power > widget > *:first-child label,
+#group-system > widget > *:first-child label,
+#group-clock > widget > *:first-child label {
+    border-radius: 9999px 0 0 9999px;
+}
+
+#group-power > widget > *:last-child label,
+#group-system > widget > *:last-child label,
+#group-clock > widget > *:last-child label {
+    border-radius: 0 9999px 9999px 0;
+}
+
 #workspaces button:first-child.focused,
 #workspaces button:first-child:hover {
     border-radius: 9999px 0 0 9999px;
 }
+
 #workspaces button:last-child.focused,
 #workspaces button:last-child:hover {
     border-radius: 0 9999px 9999px 0;
 }
+
 #workspaces button {
     border-radius: 0;
-    margin: -0.50rem -0.35rem;
-    padding: 0.25rem 0.75rem;
+    /* margin: -0.50rem -0.35rem; */
+    padding: 0.25rem 0.65rem;
     background-clip: border-box;
     color: @boat-yellow-2;
 }
