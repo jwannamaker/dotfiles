@@ -1,6 +1,6 @@
 [include]
 autoload = false
-files = ["noctalia-config.toml", "config.toml"]
+files = ["noctalia-config.toml"]
 
 [shell]
 popup_shadows = false

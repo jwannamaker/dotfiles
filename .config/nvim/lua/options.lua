@@ -50,5 +50,9 @@ opt.foldexpr   = "v:lua.vim.treesitter.foldexpr()"
 opt.foldenable = true
 opt.foldlevel  = 99
 
+-- Folding from https://github.com/nvim-treesitter/nvim-treesitter
+vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.wo[0][0].foldmethod = "expr"
+
 -- Treat .html files as jinja+html (needed for jinja_lsp + html LSP to both attach)
 vim.filetype.add({ extension = { html = { "jinja", "html" } } })

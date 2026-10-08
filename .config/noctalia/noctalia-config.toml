@@ -76,11 +76,18 @@ refresh_minutes = 120
 
 [calendar.account.personal_icloud]
 type = "caldav"
-name = "Personal iCloud"
+name = "iCloud"
 provider = "icloud"
 username = "j.wannamaker19@gmail.com"
 color = "primary"
 calendars = []
+credential_source = "file"
+password_file = "/home/johnny/.config/noctalia/secrets/icloud-pass"
+
+[calendar.account.subscription]
+type = "ics"
+name = "csufullerton.instructure.com"
+server_url = "https://csufullerton.instructure.com/feeds/calendars/user_FcFTdTk8J1dn1UqcUCInQ47T1lldNcGHqy1c8qHR.ics"
 
 [control_center]
 hidden_tabs = [ "weather", "calendar", "screen-time" ]
@@ -340,8 +347,6 @@ scale = 0.90000000596046448
 [plugin_settings]
 
 [plugins]
-auto_update = true
-enabled = [ "noctalia/timer" ]
 
     [[plugins.source]]
     enabled = true
@@ -447,6 +452,12 @@ time_format = "{:%H:%M}"
     [shell.screen_corners]
     enabled = false
     size = 32
+    
+    [shell.window_switcher]
+    style = "compact"
+    mru = false
+    show_caption = true
+    show_app_icon = false
 
     [shell.screenshot]
     confirm_region = false

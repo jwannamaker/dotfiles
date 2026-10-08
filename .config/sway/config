@@ -131,6 +131,7 @@ output eDP-1 {
 
 xwayland enable
 exec_always noctalia
+exec_always /home/johnny/.config/sway/auto-rename-workspaces.sh
 # exec_always swaybg --image /home/johnny/pictures/desaturated-traditional-japanese-autumn-wallpaper.png --mode stretch
 
 input type:touchpad {
@@ -146,6 +147,11 @@ input type:touchpad {
 input "1:1:AT_Translated_Set_2_keyboard" {
       xkb_layout "us"
       xkb_options "ctrl:swapcaps"
+} 
+
+input "12994:19:Bluetooth_Keyboard" {
+    xkb_layout "us"
+    xkb_options "ctrl:swapcaps"
 }
 
 default_orientation auto
@@ -156,11 +162,10 @@ default_border pixel 2
 default_floating_border pixel 2
 title_align center
 smart_gaps off
-gaps inner 20
-gaps outer 8
-gaps top 0
+gaps outer 0
+gaps inner 16
 
-bindsym $mod+b exec dunst "border resize mode", mode "border resize"
+bindsym $mod+b exec swaynag "border resize mode", mode "border resize"
 mode "border resize" {
     bindsym $left gaps left all minus 1
     bindsym $down gaps bottom all minus 1
@@ -196,7 +201,10 @@ shadow_offset 8 9
     bindsym $mod+n exec ~/.local/bin/ide
     bindgesture swipe:3:right workspace prev
     bindgesture swipe:3:left workspace next
-    # bindsym Super+l exec gtklock --layout ~/.config/gtklock/layout.xml --style ~/.config/gtklock/style.css
+    bindsym $mod+bracketleft workspace prev
+    bindsym $mod+bracketright workspace next
+    bindsym $mod+Tab exec noctalia msg window-switcher
+    bindsym Ctrl+Alt+Delete exec noctalia msg panel-toggle session
     # bindsym Super+f exec $browser
     bindsym Ctrl+semicolon exec $term
     bindsym $mod+w kill
@@ -223,6 +231,10 @@ shadow_offset 8 9
     bindsym $mod+8 workspace number 8
     bindsym $mod+9 workspace number 9
     bindsym $mod+0 workspace number 10
+
+    bindsym $mod+Shift+bracketleft move container to workspace prev
+    bindsym $mod+Shift+bracketright move container to workspace next
+
     bindsym $mod+Shift+1 move container to workspace number 1
     bindsym $mod+Shift+2 move container to workspace number 2
     bindsym $mod+Shift+3 move container to workspace number 3
@@ -274,33 +286,4 @@ bar {
 
 # swaynag_command dunst
 
-layer_effects "noctalia-bar-default" {
-    blur disable
-    corner_radius 8
-    shadows enable
-    shadows_on_csd enable
-    shadow_blur_radius 5
-    shadow_color #000000
-    shadow_offset 8 9
-}
 
-
-layer_effects "noctalia-panel" {
-    blur disable
-    corner_radius 8
-    shadows enable
-    shadows_on_csd enable
-    shadow_blur_radius 1
-    shadow_color #000000
-    shadow_offset 8 9
-}
-
-layer_effects "noctalia-attached-panel" {
-    blur disable
-    corner_radius 8
-    shadows enable
-    shadows_on_csd enable
-    shadow_blur_radius 1
-    shadow_color #000000
-    shadow_offset 8 9
-}

@@ -1,0 +1,20 @@
+{
+  "Spotify": "music",
+  "UXTerm": "UXTerm",
+  "chromium": "Chromium",
+  "com.anthropic.Claude": "ai",
+  "dev.noctalia.Noctalia": "noctalia",
+  "discord": "chat",
+  "firefox_firefox": "internet",
+  "gcr-prompter": "Gcr Prompter",
+  "kitty": "terminal",
+  "mysql-workbench": "mysql workbench",
+  "nvim-qt": "Nvim Qt",
+  "org.gnome.Evince": "Evince",
+  "org.keepassxc.KeePassXC": "KeePassXC",
+  "org.pwmt.zathura": "Zathura",
+  "steam": "Steam",
+  "steam_app_2379780": "Steam App 2379780",
+  "xdg-desktop-portal-gtk": "xdg-desktop-portal-gtk",
+  "zenity": "zenity"
+}
