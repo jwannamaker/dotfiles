@@ -20,6 +20,10 @@
       "rev": "1653c4c599dba538fbebf9de81a96380dc2998ff",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
+    "himalaya-vim9": {
+      "rev": "c85636dcebbb8060599ff1f94ba18c99f6a3a677",
+      "src": "https://github.com/pimalaya/himalaya-vim9"
+    },
     "kanagawa.nvim": {
       "rev": "aef7f5cec0a40dbe7f3304214850c472e2264b10",
       "src": "https://github.com/rebelot/kanagawa.nvim"
@@ -43,6 +47,10 @@
     "nnn.nvim": {
       "rev": "efe690293eee87558f034a83ed96157e52639cdb",
       "src": "https://github.com/luukvbaal/nnn.nvim"
+    },
+    "nvim-lilypond-suite": {
+      "rev": "76e584bbae1cd3ebab16a48d547cc9b17999628f",
+      "src": "https://github.com/martineausimon/nvim-lilypond-suite"
     },
     "nvim-lspconfig": {
       "rev": "f386df19b145607a33885b6110ef5c04faae42cb",
@@ -76,6 +84,10 @@
     "snacks.nvim": {
       "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
       "src": "https://github.com/folke/snacks.nvim"
+    },
+    "sonicpi.nvim": {
+      "rev": "9204aec1461520ccb42deb6354a514ecf7eadad8",
+      "src": "https://github.com/magicmonty/sonicpi.nvim"
     },
     "stay-centered.nvim": {
       "rev": "e1a63ccaf2584e97c0ef8e64f9654c9a80d983f6",
