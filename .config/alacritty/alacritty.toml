@@ -1,0 +1,24 @@
+[general]
+live_config_reload = true
+# import = ["~/.config/alacritty/dracula.toml"]
+# import = ["~/.config/alacritty/onedark.toml"]
+import = [
+	# "~/.config/alacritty/dracula.toml",
+	# "~/.config/alacritty/onedark.toml",
+	# "~/.config/alacritty/kanagawa-dragon.toml",
+	"~/.config/alacritty/kanagawa-wave.toml",
+]
+
+[window]
+# padding = { x = 4, y = 4 }
+dimensions = { columns = 160, lines = 60 }
+startup_mode = "Maximized"
+# level = "AlwaysOnTop"
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font" }
+
+[terminal.shell]
+program = "/bin/bash" 
+args = ["-l", "-c", "tmux new-session -A -s main"]
+
