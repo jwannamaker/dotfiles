@@ -120,6 +120,7 @@ alias quick_swatch='for i in $(seq 0 15); do printf "\e[48;5;%dm %3d \e[0m" "$i"
 alias sonic-pi='QT_QPA_PLATFORM=xcb ~/.local/Sonic-Pi-for-Linux-x64-v5.0.0.AppImage'
 alias qrenderdoc='QT_QPA_PLATFORM=xcb qrenderdoc'
 alias backup="sudo --preserve-env=XDG_CURRENT_DESKTOP $HOME/backup.sh"
+alias update-kitty='curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n'
 
 journal_entry=$HOME/.journal/$(echo $(date -I)).md 
 date_tag=$(echo $(echo "# " && ordinal-date && echo "-" && date "+%-I:%M %P"))
