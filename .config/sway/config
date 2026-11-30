@@ -11,6 +11,7 @@ set $term kitty
 set $menu fuzzel
 set $menu_run wmenu_path | fuzzel --dmenu | xargs -I {} swaymsg exec -- kitty -e {} 
 set $browser firefox
+set $dropkitty ~/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty
 
 set $sumi-ink-0 #16161D
 set $sumi-ink-1 #181820
@@ -124,15 +125,19 @@ client.unfocused        $sumi-ink-1        $sumi-ink-0       $old-white       $s
 client.urgent           $autumn-red        $autumn-red       $old-white       $autumn-red       $autumn-red
 
 output eDP-1 {
-    resolution 2880x1920 position 1920 0
+    resolution 2880x1920@60Hz
     bg /home/johnny/pictures/desaturated-traditional-japanese-autumn-wallpaper.png stretch
+    allow_tearing no
     scale 1.5
 }
 
 xwayland enable
+exec_always keepassxc
 exec_always noctalia
+exec_always autotiling
 exec_always /home/johnny/.config/sway/auto-rename-workspaces.sh
-# exec_always swaybg --image /home/johnny/pictures/desaturated-traditional-japanese-autumn-wallpaper.png --mode stretch
+exec_always timedatectl set-local-rtc 0
+exec_always systemctl --user import-environment QT_QPA+PLATFORMTHEME
 
 input type:touchpad {
       dwt enabled
@@ -144,9 +149,16 @@ input type:touchpad {
       scroll_factor 1.35
 }
 
+seat seat0 xcursor_theme TheDot-Dark 48
+
 input "1:1:AT_Translated_Set_2_keyboard" {
       xkb_layout "us"
       xkb_options "ctrl:swapcaps"
+} 
+
+input "4012:2782:keyd_virtual_keyboard" {
+      xkb_layout "us"
+      # xkb_options "ctrl:swapcaps"
 } 
 
 input "12994:19:Bluetooth_Keyboard" {
@@ -195,10 +207,11 @@ shadow_blur_radius 1
 shadow_color #000000
 shadow_offset 8 9
 
-    for_window [app_id="nmtui"] floating enable, resize set 800 600, move position center
-    for_window [app_id="bluetui"] floating enable, resize set 800 600, move position center
+    # for_window [app_id="nmtui"] floating enable, resize set 800 600, move position center
+    # for_window [app_id="bluetui"] floating enable, resize set 800 600, move position center
     
-    bindsym $mod+n exec ~/.local/bin/ide
+    # bindsym $mod+n exec ~/.local/bin/ide
+    bindsym Ctrl+apostrophe exec $dropkitty toggle
     bindgesture swipe:3:right workspace prev
     bindgesture swipe:3:left workspace next
     bindsym $mod+bracketleft workspace prev

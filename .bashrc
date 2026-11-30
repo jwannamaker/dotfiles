@@ -15,12 +15,17 @@ export NNN_PREVIEWDIR="${XDG_CACHE_HOME:-$HOME/.cache}/nnn/previews"
 # export NNN_PREVIEWWIDTH=1920
 # export NNN_PREVIEWHEIGHT=1080
 alias n='nnn -P p'
-
+export COLORTERM=truecolor
 export BAT_THEME="ansi"
 
 export PATH=/usr/sbin:/sbin:/usr/games/:$PATH
+export PATH="$HOME/.local/opt/sonic-pi/usr/bin:$HOME/.local/opt/lilypond-2.26.0/bin/:$PATH"
+alias lilypond="$HOME/.local/opt/lilypond-2.26.0/bin/lilypond"
+export LYEDITOR="nvim --server /tmp/lily.sock --remote-send '<C-\\><C-n>:e %(file)s<CR>:call cursor(%(line)s, %(column)s+1)<CR>'"
 
-export COLORTERM=truecolor
+compose_music() {
+    nvim --listen /tmp/lily.sock "$@"
+}
 
 # If not running interactively, don't do anything
 case $- in
@@ -29,7 +34,7 @@ case $- in
 esac
 
 # Don't put duplicate lines or lines starting with space in history
-HISTCONTROL=ignoreboth
+HISTCONTROL=ignoredups
 
 # Append to the history file, don't overwrite it
 shopt -s histappend
@@ -112,13 +117,13 @@ alias bat='batcat'
 alias dots="/usr/bin/git --git-dir=$HOME/dotfiles/.git --work-tree=$HOME"
 alias brightness='echo "$(( ($(cat /sys/class/backlight/amdgpu_bl1/actual_brightness) * 100) / $(cat /sys/class/backlight/amdgpu_bl1/max_brightness) ))%"'
 alias quick_swatch='for i in $(seq 0 15); do printf "\e[48;5;%dm %3d \e[0m" "$i" "$i"; done; echo'
+alias sonic-pi='QT_QPA_PLATFORM=xcb ~/.local/Sonic-Pi-for-Linux-x64-v5.0.0.AppImage'
+alias qrenderdoc='QT_QPA_PLATFORM=xcb qrenderdoc'
+alias backup="sudo --preserve-env=XDG_CURRENT_DESKTOP $HOME/backup.sh"
 
-
-
-journal_directory="$HOME/.journal/"
-journal_entry=$(echo $(date -I)) 
-alias braindump="nvim $journal_directory/$journal_entry.md" 
-
+journal_entry=$HOME/.journal/$(echo $(date -I)).md 
+date_tag=$(echo $(echo "# " && ordinal-date && echo "-" && date "+%-I:%M %P"))
+alias braindump='echo "$date_tag" >> "$journal_entry" && echo "" >> "$journal_entry" && echo "- " >> "$journal_entry" && nvim +$ "$journal_entry"'
 
 _hex2tex() {
     local h=${1#\#}
@@ -155,11 +160,9 @@ if ! (cd "$tmp" && latex -interaction=nonstopmode -halt-on-error eq.tex >/dev/nu
     rm -rf "$tmp"; return 1
 fi
 
-if ! (cd "$tmp" && dvipng -q -D "${TEXI_DPI:-200}" -T tight \
-    -bg "$(_hex2tex "$bg")" -fg "$(_hex2tex "$fg")" \
-    -o eq.png eq.dvi >/dev/null); then
-echo "render_latex: dvipng failed" >&2
-rm -rf "$tmp"; return 1
+if ! (cd "$tmp" && dvipng -q -D "${TEXI_DPI:-200}" -T tight -bg "$(_hex2tex "$bg")" -fg "$(_hex2tex "$fg")" -o eq.png eq.dvi >/dev/null); then
+        echo "render_latex: dvipng failed" >&2
+        rm -rf "$tmp"; return 1
 fi
 
 if (( copy )); then
