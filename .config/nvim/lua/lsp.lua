@@ -84,6 +84,18 @@ vim.lsp.config("*", {
     capabilities = { textDocument = { semanticTokens = { multilineTokenSupport = true } } },
 })
 
+-- sqls: use the project's config.yml (DB connection) when the root has one
+vim.lsp.config("sqls", {
+    cmd = function(dispatchers, config)
+        local cmd = { "sqls" }
+        local cfg = config.root_dir and (config.root_dir .. "/config.yml")
+        if cfg and vim.uv.fs_stat(cfg) then
+            vim.list_extend(cmd, { "-config", cfg })
+        end
+        return vim.lsp.rpc.start(cmd, dispatchers, { cwd = config.root_dir })
+    end,
+})
+
 vim.lsp.enable({
     "arduino_language_server",
     "bashls",
@@ -98,6 +110,7 @@ vim.lsp.enable({
     "pyright",
     "r_language_server",
     "ruff",
+    "sqls",
     "texlab",
     "ts_ls",
 })

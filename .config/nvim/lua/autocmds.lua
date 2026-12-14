@@ -37,6 +37,17 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- SQL: format with sqls
+vim.api.nvim_create_autocmd("FileType", {
+    group   = user_group,
+    pattern = { "sql", "mysql" },
+    callback = function()
+        vim.keymap.set("n", "<leader>cf", function()
+            vim.lsp.buf.format({ name = "sqls", async = true })
+        end, { buffer = true, desc = "SQL: Format with sqls" })
+    end,
+})
+
 -- Prose: word wrap + spell check for text-heavy filetypes
 vim.api.nvim_create_autocmd("FileType", {
     group   = user_group,

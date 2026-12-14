@@ -18,7 +18,7 @@ alias n='nnn -P p'
 export COLORTERM=truecolor
 export BAT_THEME="ansi"
 
-export PATH=/usr/sbin:/sbin:/usr/games/:$PATH
+export PATH="/usr/sbin:/sbin:/usr/games/:$PATH:$HOME/go/bin"
 export PATH="$HOME/.local/opt/sonic-pi/usr/bin:$HOME/.local/opt/lilypond-2.26.0/bin/:$PATH"
 alias lilypond="$HOME/.local/opt/lilypond-2.26.0/bin/lilypond"
 export LYEDITOR="nvim --server /tmp/lily.sock --remote-send '<C-\\><C-n>:e %(file)s<CR>:call cursor(%(line)s, %(column)s+1)<CR>'"
@@ -121,6 +121,7 @@ alias sonic-pi='QT_QPA_PLATFORM=xcb ~/.local/Sonic-Pi-for-Linux-x64-v5.0.0.AppIm
 alias qrenderdoc='QT_QPA_PLATFORM=xcb qrenderdoc'
 alias backup="sudo --preserve-env=XDG_CURRENT_DESKTOP $HOME/backup.sh"
 alias update-kitty='curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n'
+alias icat="kitten icat"
 
 journal_entry=$HOME/.journal/$(echo $(date -I)).md 
 date_tag=$(echo $(echo "# " && ordinal-date && echo "-" && date "+%-I:%M %P"))
